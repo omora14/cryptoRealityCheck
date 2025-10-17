@@ -1,0 +1,313 @@
+---
+title: "Crypto Reality Check Dashboard"
+format: 
+  html:
+    theme: cosmo   
+    toc: true      
+    toc-location: left 
+    code-fold: true
+execute:
+  echo: true
+  warning: false
+---
+
+# Introduction
+
+Welcome to the **Crypto Reality Check Dashboard**!  
+
+This interactive dashboard explores how **social media sentiment influences the daily volatility** of major cryptocurrencies, specifically **Bitcoin (BTC)** and **Ethereum (ETH)**.
+
+### Data Sources
+
+1. **Cryptocurrency Prices**
+   - We pull historical price data for BTC and ETH from the **CoinGecko API**.
+   - The dataset includes **daily closing prices, market cap, and trading volume**.
+   - For this dashboard, we use data from **one year ago until today**.
+
+2. **Social Media Sentiment**
+   - Sentiment data is gathered from social platforms like **Twitter, Instagram, and Facebook**.
+   - Each post is classified as **Positive, Neutral, or Negative**, which is then converted into a numeric sentiment score (`1`, `0`, `-1`).
+   - Daily average sentiment scores are calculated for alignment with cryptocurrency price movements.
+
+### Purpose of the Dashboard
+
+- Visualize the **relationship between social media hype and cryptocurrency volatility**.
+- Examine **linear regression models** predicting BTC and ETH daily changes from sentiment.
+- Provide insights into whether online chatter can serve as a **leading indicator for price movements**.
+
+> 💡 *Note:* All data is cleaned and normalized to ensure accurate comparisons and smooth visualizations.
+
+# Data Overview
+
+Before diving into visualizations, let's explore the **crypto prices** and **social sentiment data** to understand the structure and summary statistics.
+
+```{python}
+import pandas as pd
+
+# Load cleaned data
+crypto_df = pd.read_csv("data/prices_cleaned.csv")
+sentiment_df = pd.read_csv("data/sentimentdataset_cleaned.csv")
+
+# Show first few rows of crypto data
+print("### Crypto Prices (First 5 Rows)")
+display(crypto_df.head())
+
+# Show first few rows of sentiment data
+print("### Social Sentiment (First 5 Rows)")
+display(sentiment_df.head())
+
+# Summary statistics
+print("### Crypto Price Summary")
+display(crypto_df.describe())
+
+print("### Daily Sentiment Summary")
+display(sentiment_df.describe())
+```
+
+# Analysis
+
+Now we analyze how social media sentiment influences cryptocurrency price changes. We'll calculate correlations and use a linear regression model to quantify the relationship.
+
+```{python}
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+# Load cleaned data
+crypto_df = pd.read_csv("data/prices_cleaned.csv")
+sentiment_df = pd.read_csv("data/sentimentdataset_cleaned.csv")
+
+# Compute daily percent change for each coin
+crypto_df["daily_change"] = crypto_df.groupby("coin")["price"].pct_change().fillna(0)
+
+# Pivot crypto data to have separate columns for Bitcoin and Ethereum daily changes
+crypto_daily = crypto_df.pivot(index="date", columns="coin", values="daily_change").reset_index()
+crypto_daily.columns.name = None
+crypto_daily = crypto_daily.rename(columns={"Bitcoin": "btc_change", "Ethereum": "eth_change"})
+
+# Align date formats for merging
+crypto_daily["date"] = pd.to_datetime(crypto_daily["date"]).dt.date
+sentiment_df["date"] = pd.to_datetime(sentiment_df["date"]).dt.date
+
+# Merge crypto and sentiment data
+merged_df = pd.merge(crypto_daily, sentiment_df, how="left", on="date")
+merged_df = merged_df.dropna(subset=["sentiment_score"])  # Only keep rows with sentiment
+
+# Calculate correlations
+corr_btc = merged_df["btc_change"].corr(merged_df["sentiment_score"])
+corr_eth = merged_df["eth_change"].corr(merged_df["sentiment_score"])
+
+# Linear regression: BTC daily change vs sentiment
+X = merged_df[["sentiment_score"]]
+y_btc = merged_df["btc_change"]
+btc_model = LinearRegression()
+btc_model.fit(X, y_btc)
+merged_df["btc_predicted"] = btc_model.predict(X)
+r2_btc = r2_score(y_btc, merged_df["btc_predicted"])
+
+# Linear regression: ETH daily change vs sentiment
+y_eth = merged_df["eth_change"]
+eth_model = LinearRegression()
+eth_model.fit(X, y_eth)
+merged_df["eth_predicted"] = eth_model.predict(X)
+r2_eth = r2_score(y_eth, merged_df["eth_predicted"])
+
+# Display results
+print(f"Correlation BTC vs Sentiment: {corr_btc:.4f}")
+print(f"Correlation ETH vs Sentiment: {corr_eth:.4f}")
+print(f"R^2 BTC regression: {r2_btc:.4f}")
+print(f"R^2 ETH regression: {r2_eth:.4f}")
+```
+
+## Linear Regression Insights
+
+**Correlation BTC vs Sentiment:** 0.0146  
+- The correlation coefficient is very close to 0, suggesting **almost no linear relationship** between Bitcoin’s daily price changes and social media sentiment.  
+- Bitcoin’s price movements over this period appear largely **independent of average social hype**.
+
+**Correlation ETH vs Sentiment:** 0.0264  
+- Ethereum shows a near-zero correlation as well, indicating **little to no direct connection** between sentiment and price changes.  
+- Short-term price fluctuations for ETH are **not strongly predicted by daily social sentiment**.
+
+**R² BTC regression:** 0.0002  
+- This R² value means that **only 0.02% of the variance** in Bitcoin price changes is explained by sentiment.  
+- The linear regression model is therefore **not useful for predicting Bitcoin price changes** based solely on social sentiment.
+
+**R² ETH regression:** 0.0007  
+- Similarly, only 0.07% of Ethereum price change variance is explained by sentiment.  
+- Linear regression with sentiment alone **fails to capture meaningful ETH price movements**.
+
+### Overall Takeaway
+
+- Social sentiment in this dataset has **minimal direct predictive power** on short-term price changes for major cryptocurrencies.  
+- Other factors, such as market news, macroeconomic events, trading volume, or global crypto activity, likely have a **much stronger influence** on volatility.  
+- This highlights the **importance of integrating multiple data sources** when attempting to predict crypto price movements.
+
+# Visualizations
+
+We explore the trends in cryptocurrency daily changes and their relationship with social sentiment using interactive plots.
+
+```{python}
+#| label: visualizations
+#| echo: true
+import pandas as pd
+from plotnine import ggplot, aes, geom_line, geom_point, geom_smooth, labs, theme_minimal, theme, element_text
+import plotly.express as px
+
+crypto_df = pd.read_csv("data/prices_cleaned.csv")
+sentiment_df = pd.read_csv("data/sentimentdataset_cleaned.csv")
+
+crypto_df["daily_change"] = crypto_df.groupby("coin")["price"].pct_change().fillna(0)
+
+crypto_daily = crypto_df.pivot(index="date", columns="coin", values="daily_change").reset_index()
+crypto_daily.columns.name = None
+crypto_daily = crypto_daily.rename(columns={"Bitcoin": "btc_change", "Ethereum": "eth_change"})
+
+crypto_daily["date"] = pd.to_datetime(crypto_daily["date"])
+sentiment_df["date"] = pd.to_datetime(sentiment_df["date"])
+merged_df = pd.merge(crypto_daily, sentiment_df, on="date", how="left").dropna(subset=["sentiment_score"])
+
+fig2 = px.scatter(
+    merged_df,
+    x="sentiment_score",
+    y="btc_change",
+    trendline="ols",
+    color_discrete_sequence=["#1f77b4"],
+    labels={
+        "sentiment_score": "Daily Average Sentiment Score",
+        "btc_change": "Bitcoin Daily % Change"
+    },
+    title="Bitcoin Daily Change vs Social Sentiment"
+)
+
+fig2.update_layout(
+    template="plotly_white",
+    title_font=dict(size=20, family="Arial"),
+    hovermode="closest",
+    width=900,
+    height=500
+)
+
+fig2.show()
+
+```
+
+```{python}
+import pandas as pd
+from plotnine import ggplot, aes, geom_line, geom_point, geom_smooth, labs, theme_minimal, theme, element_text
+import plotly.express as px
+
+crypto_df = pd.read_csv("data/prices_cleaned.csv")
+sentiment_df = pd.read_csv("data/sentimentdataset_cleaned.csv")
+
+crypto_df["daily_change"] = crypto_df.groupby("coin")["price"].pct_change().fillna(0)
+
+crypto_daily = crypto_df.pivot(index="date", columns="coin", values="daily_change").reset_index()
+crypto_daily.columns.name = None
+crypto_daily = crypto_daily.rename(columns={"Bitcoin": "btc_change", "Ethereum": "eth_change"})
+
+crypto_daily["date"] = pd.to_datetime(crypto_daily["date"])
+sentiment_df["date"] = pd.to_datetime(sentiment_df["date"])
+merged_df = pd.merge(crypto_daily, sentiment_df, on="date", how="left").dropna(subset=["sentiment_score"])
+
+fig1 = px.line(
+    crypto_daily,
+    x="date",
+    y=["btc_change", "eth_change"],
+    labels={"value": "Daily % Change", "date": "Date", "variable": "Coin"},
+    title="Daily % Change in Cryptocurrency Prices",
+)
+fig1.update_layout(
+    template="plotly_white",
+    title_font=dict(size=20, family="Arial"),
+    legend_title_text="",
+    hovermode="x unified",
+    width=900,
+    height=500
+)
+
+fig1.show()
+
+```
+
+```{python}
+import plotly.graph_objects as go
+
+merged_df["btc_rolling"] = merged_df["btc_change"].rolling(window=7).mean()
+merged_df["sentiment_rolling"] = merged_df["sentiment_score"].rolling(window=7).mean()
+
+# Dual-axis line chart
+fig3 = go.Figure()
+
+# BTC Rolling % Change
+fig3.add_trace(go.Scatter(
+    x=merged_df["date"],
+    y=merged_df["btc_rolling"],
+    name="BTC Rolling % Change",
+    line=dict(color="#1f77b4", width=2)
+))
+
+# Sentiment Rolling Score
+fig3.add_trace(go.Scatter(
+    x=merged_df["date"],
+    y=merged_df["sentiment_rolling"],
+    name="Sentiment (7-day Avg)",
+    line=dict(color="#ff7f0e", width=2, dash="dot"),
+    yaxis="y2"
+))
+
+# Layout
+fig3.update_layout(
+    title="Bitcoin vs Sentiment (7-Day Rolling Averages)",
+    xaxis=dict(title="Date"),
+    yaxis=dict(title="BTC Daily % Change (7-day avg)", side="left"),
+    yaxis2=dict(title="Sentiment Score (7-day avg)", overlaying="y", side="right"),
+    legend=dict(x=0.02, y=0.98),
+    template="plotly_white",
+    hovermode="x unified",
+    width=900,
+    height=500
+)
+
+fig3.show()
+
+```
+
+# Conclusions
+
+The analysis conducted in this project aimed to examine whether fluctuations in **social media sentiment** have a measurable influence on the **price volatility of major cryptocurrencies**, specifically Bitcoin and Ethereum, over the past year.
+
+After cleaning, merging, and aligning both datasets, one representing **market performance** (price, volume, and capitalization) and the other capturing **average sentiment scores** from online discussions, we ran **correlation and regression analyses** to quantify the strength of this relationship.
+
+## Key Findings
+
+1. **Weak correlation between sentiment and price changes**  
+   The correlation coefficients for Bitcoin (`r ≈ 0.0146`) and Ethereum (`r ≈ 0.0264`) suggest that social sentiment has very little short-term predictive power on daily price changes.  
+   This implies that although public discussions and hype fluctuate, cryptocurrency markets largely move independently of the measured sentiment scores in this dataset.
+
+2. **Negligible predictive accuracy from regression models**  
+   The R² scores for both Bitcoin (`0.0002`) and Ethereum (`0.0007`) show that sentiment explains **less than 0.1%** of price variance.  
+   In practical terms, this means that linear models trained on sentiment data alone are unable to predict meaningful price movement patterns.
+
+3. **Temporal observations from rolling averages**  
+   While the scatter plots and regression lines indicate weak linear relationships, the 7-day rolling visualization reveals occasional **alignment of sentiment surges with price spikes**, especially during market peaks.  
+   This suggests that sentiment may act as a *reactive indicator*, following rather than driving price changes.
+
+4. **Market complexity beyond social mood**  
+   The cryptocurrency market is influenced by a broad mix of factors, macroeconomic conditions, global policy, technological innovation, and investor speculation, that sentiment data alone cannot capture.  
+   Therefore, while public perception plays a role in shaping long-term narratives, it does not consistently translate into immediate price volatility.
+
+## Final Thoughts
+
+Overall, the findings support the idea that **social sentiment and market prices do not share a simple cause-and-effect relationship** in the short term.  
+Future analyses could improve upon this by integrating:
+
+- Broader social sources (e.g., Reddit, X/Twitter, Discord sentiment streams).  
+- Lagged correlation models to test delayed effects of sentiment.  
+- Multi-factor regression including trading volume, volatility indices, and major news events.
+
+This study demonstrates that data-driven methods can help challenge assumptions about “hype-driven” markets — showing that while online buzz may coincide with excitement, it rarely predicts financial reality.
+
+---
+
+*Note: I used AI assistance (ChatGPT) to help write the text and analysis commentary portions of this project. However, all code, data processing, and implementation were written by me personally.*

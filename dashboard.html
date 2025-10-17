@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Crypto Reality Check Dashboard</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="dashboard_files/libs/clipboard/clipboard.min.js"></script>
+<script src="dashboard_files/libs/quarto-html/quarto.js"></script>
+<script src="dashboard_files/libs/quarto-html/popper.min.js"></script>
+<script src="dashboard_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="dashboard_files/libs/quarto-html/anchor.min.js"></script>
+<link href="dashboard_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="dashboard_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="dashboard_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="dashboard_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="dashboard_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script type="text/javascript">
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+if (typeof require !== 'undefined') {
+require.undef("plotly");
+requirejs.config({
+    paths: {
+        'plotly': ['https://cdn.plot.ly/plotly-2.35.2.min']
+    }
+});
+require(['plotly'], function(Plotly) {
+    window._Plotly = Plotly;
+});
+}
+</script>
+
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <ul class="collapse">
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#purpose-of-the-dashboard" id="toc-purpose-of-the-dashboard" class="nav-link" data-scroll-target="#purpose-of-the-dashboard">Purpose of the Dashboard</a></li>
+  </ul></li>
+  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">Data Overview</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
+  <ul class="collapse">
+  <li><a href="#linear-regression-insights" id="toc-linear-regression-insights" class="nav-link" data-scroll-target="#linear-regression-insights">Linear Regression Insights</a>
+  <ul class="collapse">
+  <li><a href="#overall-takeaway" id="toc-overall-takeaway" class="nav-link" data-scroll-target="#overall-takeaway">Overall Takeaway</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#visualizations" id="toc-visualizations" class="nav-link" data-scroll-target="#visualizations">Visualizations</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">Conclusions</a>
+  <ul class="collapse">
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
+  <li><a href="#final-thoughts" id="toc-final-thoughts" class="nav-link" data-scroll-target="#final-thoughts">Final Thoughts</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Crypto Reality Check Dashboard</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Welcome to the <strong>Crypto Reality Check Dashboard</strong>!</p>
+<p>This interactive dashboard explores how <strong>social media sentiment influences the daily volatility</strong> of major cryptocurrencies, specifically <strong>Bitcoin (BTC)</strong> and <strong>Ethereum (ETH)</strong>.</p>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<ol type="1">
+<li><strong>Cryptocurrency Prices</strong>
+<ul>
+<li>We pull historical price data for BTC and ETH from the <strong>CoinGecko API</strong>.</li>
+<li>The dataset includes <strong>daily closing prices, market cap, and trading volume</strong>.</li>
+<li>For this dashboard, we use data from <strong>one year ago until today</strong>.</li>
+</ul></li>
+<li><strong>Social Media Sentiment</strong>
+<ul>
+<li>Sentiment data is gathered from social platforms like <strong>Twitter, Instagram, and Facebook</strong>.</li>
+<li>Each post is classified as <strong>Positive, Neutral, or Negative</strong>, which is then converted into a numeric sentiment score (<code>1</code>, <code>0</code>, <code>-1</code>).</li>
+<li>Daily average sentiment scores are calculated for alignment with cryptocurrency price movements.</li>
+</ul></li>
+</ol>
+</section>
+<section id="purpose-of-the-dashboard" class="level3">
+<h3 class="anchored" data-anchor-id="purpose-of-the-dashboard">Purpose of the Dashboard</h3>
+<ul>
+<li>Visualize the <strong>relationship between social media hype and cryptocurrency volatility</strong>.</li>
+<li>Examine <strong>linear regression models</strong> predicting BTC and ETH daily changes from sentiment.</li>
+<li>Provide insights into whether online chatter can serve as a <strong>leading indicator for price movements</strong>.</li>
+</ul>
+<blockquote class="blockquote">
+<p>💡 <em>Note:</em> All data is cleaned and normalized to ensure accurate comparisons and smooth visualizations.</p>
+</blockquote>
+</section>
+</section>
+<section id="data-overview" class="level1">
+<h1>Data Overview</h1>
+<p>Before diving into visualizations, let’s explore the <strong>crypto prices</strong> and <strong>social sentiment data</strong> to understand the structure and summary statistics.</p>
+<div id="bf62987a" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Load cleaned data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>crypto_df <span class="op">=</span> pd.read_csv(<span class="st">"data/prices_cleaned.csv"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sentiment_df <span class="op">=</span> pd.read_csv(<span class="st">"data/sentimentdataset_cleaned.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Show first few rows of crypto data</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"### Crypto Prices (First 5 Rows)"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>display(crypto_df.head())</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Show first few rows of sentiment data</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"### Social Sentiment (First 5 Rows)"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>display(sentiment_df.head())</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"### Crypto Price Summary"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>display(crypto_df.describe())</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"### Daily Sentiment Summary"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>display(sentiment_df.describe())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>### Crypto Prices (First 5 Rows)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">coin</th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">market_cap</th>
+<th data-quarto-table-cell-role="th">total_volume</th>
+<th data-quarto-table-cell-role="th">price_norm</th>
+<th data-quarto-table-cell-role="th">market_cap_norm</th>
+<th data-quarto-table-cell-role="th">total_volume_norm</th>
+<th data-quarto-table-cell-role="th">price_smoothed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Bitcoin</td>
+<td>2024-10-16</td>
+<td>66962.219945</td>
+<td>1.323775e+12</td>
+<td>5.179793e+10</td>
+<td>0.006471</td>
+<td>0.008361</td>
+<td>0.240993</td>
+<td>66962.219945</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Bitcoin</td>
+<td>2024-10-17</td>
+<td>67647.544148</td>
+<td>1.337304e+12</td>
+<td>4.064050e+10</td>
+<td>0.018249</td>
+<td>0.019904</td>
+<td>0.179920</td>
+<td>67304.882046</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Bitcoin</td>
+<td>2024-10-18</td>
+<td>67328.105270</td>
+<td>1.330388e+12</td>
+<td>3.451207e+10</td>
+<td>0.012759</td>
+<td>0.014003</td>
+<td>0.146374</td>
+<td>67312.623121</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Bitcoin</td>
+<td>2024-10-19</td>
+<td>68465.619207</td>
+<td>1.353542e+12</td>
+<td>3.998496e+10</td>
+<td>0.032308</td>
+<td>0.033757</td>
+<td>0.176331</td>
+<td>67813.756208</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Bitcoin</td>
+<td>2024-10-20</td>
+<td>68388.871290</td>
+<td>1.351942e+12</td>
+<td>1.411089e+10</td>
+<td>0.030989</td>
+<td>0.032393</td>
+<td>0.034702</td>
+<td>68060.865255</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>### Social Sentiment (First 5 Rows)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">sentiment_score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>2024-10-15</td>
+<td>0.571429</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>2024-10-16</td>
+<td>-0.250000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>2024-10-17</td>
+<td>-0.500000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>2024-10-18</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>2024-10-19</td>
+<td>-0.500000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>### Crypto Price Summary</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">market_cap</th>
+<th data-quarto-table-cell-role="th">total_volume</th>
+<th data-quarto-table-cell-role="th">price_norm</th>
+<th data-quarto-table-cell-role="th">market_cap_norm</th>
+<th data-quarto-table-cell-role="th">total_volume_norm</th>
+<th data-quarto-table-cell-role="th">price_smoothed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">count</td>
+<td>730.000000</td>
+<td>7.300000e+02</td>
+<td>7.300000e+02</td>
+<td>730.000000</td>
+<td>730.000000</td>
+<td>730.000000</td>
+<td>730.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">mean</td>
+<td>51373.205718</td>
+<td>1.173708e+12</td>
+<td>3.749994e+10</td>
+<td>0.519539</td>
+<td>0.518714</td>
+<td>0.232648</td>
+<td>51307.403107</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">std</td>
+<td>49333.510310</td>
+<td>8.332983e+11</td>
+<td>2.445985e+10</td>
+<td>0.253726</td>
+<td>0.253468</td>
+<td>0.161968</td>
+<td>49274.487856</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">min</td>
+<td>1471.360885</td>
+<td>1.774961e+11</td>
+<td>5.148627e+09</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>0.000000</td>
+<td>1533.967620</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">25%</td>
+<td>2944.332755</td>
+<td>3.552490e+11</td>
+<td>2.073632e+10</td>
+<td>0.317974</td>
+<td>0.319394</td>
+<td>0.114777</td>
+<td>2907.490907</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">50%</td>
+<td>35707.445448</td>
+<td>9.483960e+11</td>
+<td>3.148324e+10</td>
+<td>0.530024</td>
+<td>0.526427</td>
+<td>0.196181</td>
+<td>35877.979771</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">75%</td>
+<td>101055.859244</td>
+<td>2.002866e+12</td>
+<td>4.731061e+10</td>
+<td>0.717095</td>
+<td>0.717395</td>
+<td>0.309582</td>
+<td>100299.888155</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">max</td>
+<td>124773.508231</td>
+<td>2.486073e+12</td>
+<td>1.904603e+11</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>123553.543505</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>### Daily Sentiment Summary</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">sentiment_score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">count</td>
+<td>366.000000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">mean</td>
+<td>-0.001069</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">std</td>
+<td>0.406315</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">min</td>
+<td>-1.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">25%</td>
+<td>-0.285714</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">50%</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">75%</td>
+<td>0.250000</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">max</td>
+<td>1.000000</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="analysis" class="level1">
+<h1>Analysis</h1>
+<p>Now we analyze how social media sentiment influences cryptocurrency price changes. We’ll calculate correlations and use a linear regression model to quantify the relationship.</p>
+<div id="616d5cf6" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> r2_score</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Load cleaned data</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>crypto_df <span class="op">=</span> pd.read_csv(<span class="st">"data/prices_cleaned.csv"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>sentiment_df <span class="op">=</span> pd.read_csv(<span class="st">"data/sentimentdataset_cleaned.csv"</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute daily percent change for each coin</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>crypto_df[<span class="st">"daily_change"</span>] <span class="op">=</span> crypto_df.groupby(<span class="st">"coin"</span>)[<span class="st">"price"</span>].pct_change().fillna(<span class="dv">0</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Pivot crypto data to have separate columns for Bitcoin and Ethereum daily changes</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>crypto_daily <span class="op">=</span> crypto_df.pivot(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"coin"</span>, values<span class="op">=</span><span class="st">"daily_change"</span>).reset_index()</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>crypto_daily.columns.name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>crypto_daily <span class="op">=</span> crypto_daily.rename(columns<span class="op">=</span>{<span class="st">"Bitcoin"</span>: <span class="st">"btc_change"</span>, <span class="st">"Ethereum"</span>: <span class="st">"eth_change"</span>})</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Align date formats for merging</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>crypto_daily[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(crypto_daily[<span class="st">"date"</span>]).dt.date</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>sentiment_df[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(sentiment_df[<span class="st">"date"</span>]).dt.date</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge crypto and sentiment data</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>merged_df <span class="op">=</span> pd.merge(crypto_daily, sentiment_df, how<span class="op">=</span><span class="st">"left"</span>, on<span class="op">=</span><span class="st">"date"</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>merged_df <span class="op">=</span> merged_df.dropna(subset<span class="op">=</span>[<span class="st">"sentiment_score"</span>])  <span class="co"># Only keep rows with sentiment</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate correlations</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>corr_btc <span class="op">=</span> merged_df[<span class="st">"btc_change"</span>].corr(merged_df[<span class="st">"sentiment_score"</span>])</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>corr_eth <span class="op">=</span> merged_df[<span class="st">"eth_change"</span>].corr(merged_df[<span class="st">"sentiment_score"</span>])</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regression: BTC daily change vs sentiment</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> merged_df[[<span class="st">"sentiment_score"</span>]]</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>y_btc <span class="op">=</span> merged_df[<span class="st">"btc_change"</span>]</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>btc_model <span class="op">=</span> LinearRegression()</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>btc_model.fit(X, y_btc)</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>merged_df[<span class="st">"btc_predicted"</span>] <span class="op">=</span> btc_model.predict(X)</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>r2_btc <span class="op">=</span> r2_score(y_btc, merged_df[<span class="st">"btc_predicted"</span>])</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regression: ETH daily change vs sentiment</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>y_eth <span class="op">=</span> merged_df[<span class="st">"eth_change"</span>]</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>eth_model <span class="op">=</span> LinearRegression()</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>eth_model.fit(X, y_eth)</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>merged_df[<span class="st">"eth_predicted"</span>] <span class="op">=</span> eth_model.predict(X)</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>r2_eth <span class="op">=</span> r2_score(y_eth, merged_df[<span class="st">"eth_predicted"</span>])</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Display results</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Correlation BTC vs Sentiment: </span><span class="sc">{</span>corr_btc<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Correlation ETH vs Sentiment: </span><span class="sc">{</span>corr_eth<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"R^2 BTC regression: </span><span class="sc">{</span>r2_btc<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"R^2 ETH regression: </span><span class="sc">{</span>r2_eth<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Correlation BTC vs Sentiment: 0.0146
+Correlation ETH vs Sentiment: 0.0264
+R^2 BTC regression: 0.0002
+R^2 ETH regression: 0.0007</code></pre>
+</div>
+</div>
+<section id="linear-regression-insights" class="level2">
+<h2 class="anchored" data-anchor-id="linear-regression-insights">Linear Regression Insights</h2>
+<p><strong>Correlation BTC vs Sentiment:</strong> 0.0146<br>
+- The correlation coefficient is very close to 0, suggesting <strong>almost no linear relationship</strong> between Bitcoin’s daily price changes and social media sentiment.<br>
+- Bitcoin’s price movements over this period appear largely <strong>independent of average social hype</strong>.</p>
+<p><strong>Correlation ETH vs Sentiment:</strong> 0.0264<br>
+- Ethereum shows a near-zero correlation as well, indicating <strong>little to no direct connection</strong> between sentiment and price changes.<br>
+- Short-term price fluctuations for ETH are <strong>not strongly predicted by daily social sentiment</strong>.</p>
+<p><strong>R² BTC regression:</strong> 0.0002<br>
+- This R² value means that <strong>only 0.02% of the variance</strong> in Bitcoin price changes is explained by sentiment.<br>
+- The linear regression model is therefore <strong>not useful for predicting Bitcoin price changes</strong> based solely on social sentiment.</p>
+<p><strong>R² ETH regression:</strong> 0.0007<br>
+- Similarly, only 0.07% of Ethereum price change variance is explained by sentiment.<br>
+- Linear regression with sentiment alone <strong>fails to capture meaningful ETH price movements</strong>.</p>
+<section id="overall-takeaway" class="level3">
+<h3 class="anchored" data-anchor-id="overall-takeaway">Overall Takeaway</h3>
+<ul>
+<li>Social sentiment in this dataset has <strong>minimal direct predictive power</strong> on short-term price changes for major cryptocurrencies.<br>
+</li>
+<li>Other factors, such as market news, macroeconomic events, trading volume, or global crypto activity, likely have a <strong>much stronger influence</strong> on volatility.<br>
+</li>
+<li>This highlights the <strong>importance of integrating multiple data sources</strong> when attempting to predict crypto price movements.</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="visualizations" class="level1">
+<h1>Visualizations</h1>
+<p>We explore the trends in cryptocurrency daily changes and their relationship with social sentiment using interactive plots.</p>
+<div id="cell-visualizations" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> ggplot, aes, geom_line, geom_point, geom_smooth, labs, theme_minimal, theme, element_text</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>crypto_df <span class="op">=</span> pd.read_csv(<span class="st">"data/prices_cleaned.csv"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>sentiment_df <span class="op">=</span> pd.read_csv(<span class="st">"data/sentimentdataset_cleaned.csv"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>crypto_df[<span class="st">"daily_change"</span>] <span class="op">=</span> crypto_df.groupby(<span class="st">"coin"</span>)[<span class="st">"price"</span>].pct_change().fillna(<span class="dv">0</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>crypto_daily <span class="op">=</span> crypto_df.pivot(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"coin"</span>, values<span class="op">=</span><span class="st">"daily_change"</span>).reset_index()</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>crypto_daily.columns.name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>crypto_daily <span class="op">=</span> crypto_daily.rename(columns<span class="op">=</span>{<span class="st">"Bitcoin"</span>: <span class="st">"btc_change"</span>, <span class="st">"Ethereum"</span>: <span class="st">"eth_change"</span>})</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>crypto_daily[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(crypto_daily[<span class="st">"date"</span>])</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>sentiment_df[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(sentiment_df[<span class="st">"date"</span>])</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>merged_df <span class="op">=</span> pd.merge(crypto_daily, sentiment_df, on<span class="op">=</span><span class="st">"date"</span>, how<span class="op">=</span><span class="st">"left"</span>).dropna(subset<span class="op">=</span>[<span class="st">"sentiment_score"</span>])</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>fig2 <span class="op">=</span> px.scatter(</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    merged_df,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"sentiment_score"</span>,</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"btc_change"</span>,</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    trendline<span class="op">=</span><span class="st">"ols"</span>,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    color_discrete_sequence<span class="op">=</span>[<span class="st">"#1f77b4"</span>],</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>{</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"sentiment_score"</span>: <span class="st">"Daily Average Sentiment Score"</span>,</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"btc_change"</span>: <span class="st">"Bitcoin Daily % Change"</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Bitcoin Daily Change vs Social Sentiment"</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>fig2.update_layout(</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    template<span class="op">=</span><span class="st">"plotly_white"</span>,</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>    title_font<span class="op">=</span><span class="bu">dict</span>(size<span class="op">=</span><span class="dv">20</span>, family<span class="op">=</span><span class="st">"Arial"</span>),</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    hovermode<span class="op">=</span><span class="st">"closest"</span>,</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="dv">900</span>,</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    height<span class="op">=</span><span class="dv">500</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>fig2.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div id="visualizations" class="cell-output cell-output-display">
+<div>                            <div id="f4499e38-a1b1-414b-8e50-922cdaf85218" class="plotly-graph-div" style="height:500px; width:900px;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("f4499e38-a1b1-414b-8e50-922cdaf85218")) {                    Plotly.newPlot(                        "f4499e38-a1b1-414b-8e50-922cdaf85218",                        [{"hovertemplate":"Daily Average Sentiment Score=%{x}\u003cbr\u003eBitcoin Daily % Change=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#1f77b4","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":[-0.25,-0.5,0.0,-0.5,0.25,-0.1111111111111111,-0.75,0.6,-0.3333333333333333,-0.6,0.3333333333333333,0.75,0.1428571428571428,-0.2,-0.4,-0.2857142857142857,0.6666666666666666,-0.3333333333333333,0.4,0.0,0.5714285714285714,0.1428571428571428,0.25,-0.1428571428571428,0.0,0.2857142857142857,0.0,1.0,-0.2,0.0,0.25,-0.1428571428571428,0.0,0.0,-0.4285714285714285,0.1428571428571428,0.5,0.0,-0.125,0.0,-0.3333333333333333,0.75,0.0,0.25,0.0,0.0,-0.7142857142857143,-0.1666666666666666,0.4,-0.6,-0.4285714285714285,-0.75,-0.2,0.1666666666666666,0.2857142857142857,0.0,0.5,0.0,-0.5,0.1666666666666666,0.2,0.0,1.0,0.75,-0.2857142857142857,0.75,0.25,-0.5,-0.5714285714285714,0.2,0.2857142857142857,-0.25,0.2,0.125,0.0,-0.75,0.0,-0.5,-0.5,-0.125,-0.3333333333333333,-0.2222222222222222,-0.3333333333333333,0.0,-0.2,0.4,-0.5,-0.2,0.3333333333333333,0.75,-1.0,-1.0,-0.2857142857142857,-0.1111111111111111,0.1666666666666666,-0.2857142857142857,-0.2,0.0,-0.1428571428571428,0.0,0.0,0.5,0.1666666666666666,-0.125,0.4,0.2857142857142857,-1.0,0.0,0.0,-0.75,0.125,0.4444444444444444,0.0,0.0,-0.4,-0.4285714285714285,0.0,0.0,0.6,-0.25,-0.4,0.1666666666666666,0.3333333333333333,-0.375,-0.375,0.1428571428571428,-0.1428571428571428,0.0,-0.5,-0.5,0.875,0.0,-0.25,-0.1428571428571428,0.5714285714285714,0.0,0.3333333333333333,0.3333333333333333,0.1428571428571428,0.3333333333333333,0.0,-0.3333333333333333,-0.8,-0.125,0.0,0.25,-0.4,0.25,-0.2857142857142857,0.25,0.6666666666666666,-0.2,0.2,0.2857142857142857,-0.1666666666666666,0.125,-0.5,0.0,-1.0,-0.2,0.25,-0.3333333333333333,-0.5714285714285714,0.75,-0.4,-0.2857142857142857,0.0,0.0,0.6666666666666666,0.0,0.1428571428571428,0.25,-0.3333333333333333,0.6,0.6,0.3333333333333333,-0.3333333333333333,-0.5,0.1666666666666666,-0.75,-0.25,-0.125,0.2,0.2,0.3333333333333333,-0.25,-0.1428571428571428,0.3333333333333333,0.375,-0.4,-1.0,0.0,0.0,0.375,0.1666666666666666,-0.2,0.2,0.1666666666666666,-0.75,0.4,0.4,0.0,0.25,-0.2857142857142857,0.5,0.4,0.1666666666666666,-0.25,0.4,0.2,-0.25,-0.6666666666666666,-0.8,0.0,0.5,-0.25,-0.2857142857142857,0.1428571428571428,0.0,-0.25,0.3333333333333333,-0.1428571428571428,0.0,0.0,-0.25,0.0,0.4285714285714285,-0.1428571428571428,-0.4,-0.2,0.0,-0.25,0.5,-1.0,0.1428571428571428,0.6,0.25,0.5,-0.6666666666666666,0.2222222222222222,0.0,0.6666666666666666,-0.5,0.1666666666666666,0.125,-0.6,0.25,-0.3333333333333333,0.4,-0.4,0.0,-0.3333333333333333,-0.6,0.0,0.4,0.5,-0.2,-0.3333333333333333,0.5,-0.3333333333333333,-0.5714285714285714,0.0,0.1666666666666666,-0.5714285714285714,0.5,0.3333333333333333,0.1111111111111111,-0.3333333333333333,0.0,-0.1428571428571428,-0.25,-0.5,-0.3333333333333333,-0.3333333333333333,0.3333333333333333,1.0,-0.4,-0.2,-0.1428571428571428,-0.3333333333333333,0.0,-1.0,0.1,0.1666666666666666,0.6666666666666666,0.75,0.2857142857142857,0.0,-0.3333333333333333,-0.6666666666666666,-0.1666666666666666,0.0,0.0,-0.375,0.0,0.0,1.0,0.0,0.5,-0.25,0.1428571428571428,0.1428571428571428,0.5,0.5714285714285714,-0.375,-0.25,0.2222222222222222,0.0,-0.25,0.3333333333333333,0.0,0.4,0.25,0.1666666666666666,0.6,-0.6,-0.3333333333333333,0.0,0.2,0.625,0.3333333333333333,0.6666666666666666,-0.75,0.125,-0.3333333333333333,0.0,0.5,0.5,0.4285714285714285,1.0,0.0,0.0,0.2222222222222222,0.0,-0.3333333333333333,-0.2,0.0,1.0,-0.6666666666666666,0.6666666666666666,0.5,0.25,0.1666666666666666,0.0,0.3333333333333333,0.625,-0.5,0.0,0.4,-0.375,1.0,-0.1428571428571428,0.2857142857142857,-0.5,0.0,0.2857142857142857,-0.5,-0.1428571428571428,-0.6666666666666666,-0.5,-0.25,-0.3,0.25,0.0,0.1428571428571428],"xaxis":"x","y":[0.0,0.010234490482304848,-0.004722106052239328,0.016895083146856615,-0.0011209701734079536,0.008392562707655538,-0.022736471831771854,-0.0006500469574240997,-0.009904521015685952,0.02294530500419234,-0.023871719207186337,0.006495386953124127,0.013733427520678854,0.02806580779885004,0.04203301238528079,-0.00602479615569973,-0.028719229499849952,-0.010774565150034165,-0.003003430245958727,-0.00715238253385142,-0.014682513880453385,0.02274749501380202,0.09065294530360246,0.004844636615834119,0.007406238049277425,0.0010477453584205598,0.05006497329726711,0.10154140501042619,-0.004206127134415483,0.025191303597959402,-0.03404411558342624,0.04050524087082241,-0.00375511604601797,-0.008442918921754639,0.007715286049680525,0.01896542696822001,0.02130444103353124,0.04555542289568759,0.0042470825086420305,-0.012615614393054253,0.0034446515098385255,-0.05112673333034723,-0.011535655159089053,0.04404730945900237,-0.003329659127156104,0.01872905599138197,-0.009646728290057305,0.008274156497671825,-0.01519417348117258,0.0020712537997855662,0.029676039546269628,-0.016989726197883415,0.028521690839511393,-0.0019207173848239112,0.014567198363335976,-0.03834059804440526,-0.007233733835508183,0.046289879564166636,-0.011103338329527479,0.013514104232373647,0.00014583727119332757,0.03309253031330206,0.012916217755799098,-0.00036949481629566794,-0.05356101186152562,-0.024953495097224998,-0.0016343100802281851,-0.005001557729872985,-0.02169228127411338,-0.004725448497785556,0.042800010234085084,0.0065782002022376496,-0.03690818279112906,-0.01407179057310426,0.009039060541281119,-0.015981278719071623,-0.011062644136504263,0.009506665811866766,0.009371590577635924,0.026148140488576166,0.012722443652634086,0.0017576299211785607,0.0010976417378676384,0.03929061349089458,-0.05162209644605953,-0.019962274983833184,-0.027789201540270092,0.025551484281189252,-0.0018691299864078692,-0.0011080929848019672,1.6711472551778073e-05,0.022420179557139264,0.03871716717163309,-0.0026773471284613493,0.04114280201091147,0.001669748601087706,-0.029321798780760466,0.004834063922662946,0.04340718504219265,-0.023626378572642714,0.0038011129487294237,0.007375807171305482,-0.00037346006842065016,-0.021411038221822998,-0.005790016431870937,-0.006329605528613502,0.023746844710854864,0.010244355642907266,-0.022896399683704383,-0.016678712065968493,-0.030856495141148077,0.0399570708411936,-0.033000148295620035,-0.01564998790964922,0.0005439050939168855,-0.0007964206566113408,-2.264790305628317e-06,-0.00010003259641711004,0.008818389373592916,-0.01704316793016536,0.021894836911899418,-0.013027128109943775,0.009598192987589016,0.0008356906138937692,-0.014559843628242364,-0.0038813702046927023,-0.0029262575740679475,0.011089273188617632,0.018947214057701167,-0.022860980582994683,0.004462454218816081,-0.002451127478150239,-0.051186816965203885,-0.02889596234165903,-0.05470804215649505,0.00964277359532062,-0.0031548371249103813,0.01851397292625223,0.09599734858159392,-0.08632173094175022,0.013771785889272525,0.03771899323034522,-0.006651798711629242,-0.03586682950592812,-0.0072643584555524,-0.06259180046256474,-0.024361245917513652,0.050964288157419935,0.013105669673419973,-0.033204629042709044,0.03542352137586624,0.00500146680380098,-0.02110484284098013,0.017730748634636084,-0.015406832915503599,0.0487486001646702,-0.0293104253455182,-0.0031008431945065418,-0.0025738076190472414,0.023801430469765128,0.017951528988820797,0.0022083961106582617,-0.0063953911315695056,0.0030636316712566725,-0.03287736017998477,-0.01991829273037571,-0.0039041445631627925,0.001915000878034645,0.03300640933811416,-0.03180715842401194,0.0077255914482110555,0.008273053038823308,-0.00305445462054843,-0.06440989155693222,0.012374253002926494,-0.03599680964085705,0.08244667805893258,-0.03662228869242723,0.04828023526703795,0.02236127781260877,-0.01997860898873105,0.011036164356275968,-0.010257034909942009,0.005370616430659725,0.009810611827305804,-0.005853680505621295,0.008206579353063681,-0.000628439937643166,0.02796277215686449,0.07002830815051597,0.0003129688282810239,0.002856264387879559,0.009590612417023747,-0.0013616270744123415,-0.008819660687918618,0.013018625474253698,-0.008147343476467617,-0.00021861816875057283,0.023252235327595905,0.004445053306148639,-0.009629799590416765,-0.016640952934134923,0.004581985690131907,0.022116233565811383,0.0017754644824494736,0.06235185412164812,-0.0011034071380033872,0.016203357406391783,-0.006086326397470643,-0.010743221014506421,0.01271092780228944,-0.005663651466510822,0.0011045537682159434,-0.0014735138071796383,-0.00331868732874141,0.027305573791290394,-0.003784018351072893,0.010956267675634068,0.026961627429285207,0.017275140665404587,-0.0389357697362529,0.005733205324353063,0.009556093866045945,0.004739079328180074,-0.00282743320466905,-0.011279820696354248,-0.019406555486743637,-0.016402574190579222,0.006504969572125763,0.00976714924241917,0.0016529815927304181,-0.004252408511070782,-0.005895218031779392,-0.030169749282839997,0.0271420646701952,0.012179944291476064,0.00010212570269452215,0.04323238046873712,-0.00044296790111297835,-0.013907253675847775,-0.02485045695612742,0.0006259281657734483,-0.00530581637282912,0.0006786664964375522,0.013232768561933117,-0.021204490390798636,0.0003751334523636185,-0.00030599888887106186,-0.013377936611296048,-0.017015538492878735,-0.006697217937676414,0.046196553529760154,0.0044018364941795785,0.011912700295830136,-0.002373381202983915,0.0008870771102420516,0.002359660412734055,0.009922809056944759,-0.011659194254814764,-0.01418239211570127,0.03040376029844971,0.007146929285528181,-0.014245269074844358,0.0016343493351749228,0.009219668804942183,-0.0083732024448685,0.006024661137622678,0.021792281843867833,0.04088943441471793,0.01459596050592138,-0.0012934109416288253,0.014466141158864687,0.006011857730355619,-0.017987260614893863,0.009092319977646923,0.005871269512696564,-0.01219317766989969,-0.0007400700492072865,-0.00546816660258409,0.0019235449287162698,0.021052723296370646,-0.011060239457067245,-0.0023149531527343337,-0.006874493569503648,0.003562456125260516,0.012371798659216893,-0.011854169388334723,-0.0012710922904479727,-0.00017027989168405533,-0.01810387650268075,-0.02130853286831491,-0.006002606811719824,0.014608047348158681,0.00822752882096589,-0.00877491376563111,0.007831022243575125,0.021225302201597573,-0.006598714044681153,-0.0015278532459491734,0.02366182517106208,-0.004134637993707835,0.012029043872721079,0.027939999641370283,-0.041723505823612395,-0.009001296677927928,0.0013757023870595297,0.0003542120248538616,-0.010944300346511282,-0.029917213588978364,0.01307035245591548,-0.016087169442138394,0.03931746834601979,-0.012618440409482568,-0.016994064450052693,-0.02834397559269408,0.015041523095695952,-0.00560273616720941,0.011774489389774878,-0.03594996012936935,0.002780694691349561,-0.004859228208623501,0.008399966969213635,0.01857316451826163,0.004688702446187021,-0.008833318190753947,-0.0005649618436445181,-0.00409346984576231,0.008373199838440648,0.008036717196953536,-0.004264125576439959,0.021765495826905124,0.013405021996247157,0.005687954998741418,-0.0016318726534871875,-0.005148109981139015,0.00020539514702488937,0.011833877556614025,-0.002628431945523091,0.005921111184922889,-0.012716533606078717,0.0005162291731350965,-0.0035521198038208635,-0.022616111508294012,-0.0059857555100391036,0.011590591885226376,-0.038448791641434554,0.0068525552521052635,-0.0005049533361849434,0.022687225594463012,0.019319841819074535,-0.002492561397482329,0.03928127177047025,0.017792547427457617,0.013584357842897132,0.0010698163904563351,0.009194635557218778,0.010261211034997553,-0.026085283175452334,0.015090254383865354,-0.013412570819882008,-0.06981452353643813,-0.02074724283604601,0.03911892562312791,0.000283980199108802,-0.021659479663497128],"yaxis":"y","type":"scatter"},{"hovertemplate":"\u003cb\u003eOLS trendline\u003c\u002fb\u003e\u003cbr\u003ebtc_change = 0.00083841 * sentiment_score + 0.00169729\u003cbr\u003eR\u003csup\u003e2\u003c\u002fsup\u003e=0.000215\u003cbr\u003e\u003cbr\u003eDaily Average Sentiment Score=%{x}\u003cbr\u003eBitcoin Daily % Change=%{y} \u003cb\u003e(trend)\u003c\u002fb\u003e\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#1f77b4","symbol":"circle"},"mode":"lines","name":"","showlegend":false,"x":[-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-0.8,-0.8,-0.75,-0.75,-0.75,-0.75,-0.75,-0.75,-0.75,-0.7142857142857143,-0.6666666666666666,-0.6666666666666666,-0.6666666666666666,-0.6666666666666666,-0.6666666666666666,-0.6,-0.6,-0.6,-0.6,-0.6,-0.5714285714285714,-0.5714285714285714,-0.5714285714285714,-0.5714285714285714,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.5,-0.4285714285714285,-0.4285714285714285,-0.4285714285714285,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.4,-0.375,-0.375,-0.375,-0.375,-0.375,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3333333333333333,-0.3,-0.2857142857142857,-0.2857142857142857,-0.2857142857142857,-0.2857142857142857,-0.2857142857142857,-0.2857142857142857,-0.2857142857142857,-0.2857142857142857,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.25,-0.2222222222222222,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.2,-0.1666666666666666,-0.1666666666666666,-0.1666666666666666,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.1428571428571428,-0.125,-0.125,-0.125,-0.125,-0.125,-0.1111111111111111,-0.1111111111111111,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.1111111111111111,0.125,0.125,0.125,0.125,0.125,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1428571428571428,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.1666666666666666,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2222222222222222,0.2222222222222222,0.2222222222222222,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.2857142857142857,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.3333333333333333,0.375,0.375,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4285714285714285,0.4285714285714285,0.4444444444444444,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5714285714285714,0.5714285714285714,0.5714285714285714,0.6,0.6,0.6,0.6,0.6,0.6,0.625,0.625,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.875,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"xaxis":"x","y":[0.0008588833515067944,0.0008588833515067944,0.0008588833515067944,0.0008588833515067944,0.0008588833515067944,0.0008588833515067944,0.0008588833515067944,0.0010265652551580827,0.0010265652551580827,0.0010684857310709049,0.0010684857310709049,0.0010684857310709049,0.0010684857310709049,0.0010684857310709049,0.0010684857310709049,0.0010684857310709049,0.0010984289281514921,0.0011383531909256084,0.0011383531909256084,0.0011383531909256084,0.0011383531909256084,0.0011383531909256084,0.0011942471588093713,0.0011942471588093713,0.0011942471588093713,0.0011942471588093713,0.0011942471588093713,0.001218201716473841,0.001218201716473841,0.001218201716473841,0.001218201716473841,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.0012780881106350154,0.00133797450479619,0.00133797450479619,0.00133797450479619,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013619290624606595,0.0013828893004170706,0.0013828893004170706,0.0013828893004170706,0.0013828893004170706,0.0013828893004170706,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014178230303444222,0.0014457700142863038,0.0014577472931185387,0.0014577472931185387,0.0014577472931185387,0.0014577472931185387,0.0014577472931185387,0.0014577472931185387,0.0014577472931185387,0.0014577472931185387,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0014876904901991257,0.0015109796434840269,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015296109661119479,0.0015575579500538292,0.0015575579500538292,0.0015575579500538292,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.0015775200814408875,0.001592491679981181,0.001592491679981181,0.001592491679981181,0.001592491679981181,0.001592491679981181,0.0016041362566236316,0.0016041362566236316,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0016972928697632362,0.0017811338215888805,0.001790449482902841,0.0018020940595452914,0.0018020940595452914,0.0018020940595452914,0.0018020940595452914,0.0018020940595452914,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.001817065658085585,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018370277894726433,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018649747734145246,0.0018836060960424456,0.0018836060960424456,0.0018836060960424456,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019068952493273468,0.0019368384464079338,0.0019368384464079338,0.0019368384464079338,0.0019368384464079338,0.0019368384464079338,0.0019368384464079338,0.0019368384464079338,0.0019368384464079338,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.0019767627091820503,0.002011696439109402,0.002011696439109402,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002032656677065813,0.002056611234730283,0.002056611234730283,0.002069919322321655,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021164976288914573,0.0021763840230526314,0.0021763840230526314,0.0021763840230526314,0.002200338580717101,0.002200338580717101,0.002200338580717101,0.002200338580717101,0.002200338580717101,0.002200338580717101,0.0022212988186735123,0.0022212988186735123,0.002256232548600864,0.002256232548600864,0.002256232548600864,0.002256232548600864,0.002256232548600864,0.002256232548600864,0.002256232548600864,0.0023261000084555676,0.0023261000084555676,0.0023261000084555676,0.0023261000084555676,0.0023261000084555676,0.0023261000084555676,0.0023261000084555676,0.0024309011982376226,0.002535702388019678,0.002535702388019678,0.002535702388019678,0.002535702388019678,0.002535702388019678,0.002535702388019678,0.002535702388019678],"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Daily Average Sentiment Score"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Bitcoin Daily % Change"}},"legend":{"tracegroupgap":0},"title":{"text":"Bitcoin Daily Change vs Social Sentiment","font":{"size":20,"family":"Arial"}},"hovermode":"closest","width":900,"height":500},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('f4499e38-a1b1-414b-8e50-922cdaf85218');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };                });            </script>        </div>
+</div>
+</div>
+<div id="eb9dd23f" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotnine <span class="im">import</span> ggplot, aes, geom_line, geom_point, geom_smooth, labs, theme_minimal, theme, element_text</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>crypto_df <span class="op">=</span> pd.read_csv(<span class="st">"data/prices_cleaned.csv"</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>sentiment_df <span class="op">=</span> pd.read_csv(<span class="st">"data/sentimentdataset_cleaned.csv"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>crypto_df[<span class="st">"daily_change"</span>] <span class="op">=</span> crypto_df.groupby(<span class="st">"coin"</span>)[<span class="st">"price"</span>].pct_change().fillna(<span class="dv">0</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>crypto_daily <span class="op">=</span> crypto_df.pivot(index<span class="op">=</span><span class="st">"date"</span>, columns<span class="op">=</span><span class="st">"coin"</span>, values<span class="op">=</span><span class="st">"daily_change"</span>).reset_index()</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>crypto_daily.columns.name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>crypto_daily <span class="op">=</span> crypto_daily.rename(columns<span class="op">=</span>{<span class="st">"Bitcoin"</span>: <span class="st">"btc_change"</span>, <span class="st">"Ethereum"</span>: <span class="st">"eth_change"</span>})</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>crypto_daily[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(crypto_daily[<span class="st">"date"</span>])</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>sentiment_df[<span class="st">"date"</span>] <span class="op">=</span> pd.to_datetime(sentiment_df[<span class="st">"date"</span>])</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>merged_df <span class="op">=</span> pd.merge(crypto_daily, sentiment_df, on<span class="op">=</span><span class="st">"date"</span>, how<span class="op">=</span><span class="st">"left"</span>).dropna(subset<span class="op">=</span>[<span class="st">"sentiment_score"</span>])</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>fig1 <span class="op">=</span> px.line(</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    crypto_daily,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"date"</span>,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span>[<span class="st">"btc_change"</span>, <span class="st">"eth_change"</span>],</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>{<span class="st">"value"</span>: <span class="st">"Daily % Change"</span>, <span class="st">"date"</span>: <span class="st">"Date"</span>, <span class="st">"variable"</span>: <span class="st">"Coin"</span>},</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Daily % Change in Cryptocurrency Prices"</span>,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>fig1.update_layout(</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    template<span class="op">=</span><span class="st">"plotly_white"</span>,</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    title_font<span class="op">=</span><span class="bu">dict</span>(size<span class="op">=</span><span class="dv">20</span>, family<span class="op">=</span><span class="st">"Arial"</span>),</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    legend_title_text<span class="op">=</span><span class="st">""</span>,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    hovermode<span class="op">=</span><span class="st">"x unified"</span>,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="dv">900</span>,</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    height<span class="op">=</span><span class="dv">500</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>fig1.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>                            <div id="1199d50c-3573-42ec-9bb4-34055fd1daf2" class="plotly-graph-div" style="height:500px; width:900px;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("1199d50c-3573-42ec-9bb4-34055fd1daf2")) {                    Plotly.newPlot(                        "1199d50c-3573-42ec-9bb4-34055fd1daf2",                        [{"hovertemplate":"Coin=btc_change\u003cbr\u003eDate=%{x}\u003cbr\u003eDaily % Change=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"btc_change","line":{"color":"#636efa","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"btc_change","orientation":"v","showlegend":true,"x":["2024-10-16T00:00:00","2024-10-17T00:00:00","2024-10-18T00:00:00","2024-10-19T00:00:00","2024-10-20T00:00:00","2024-10-21T00:00:00","2024-10-22T00:00:00","2024-10-23T00:00:00","2024-10-24T00:00:00","2024-10-25T00:00:00","2024-10-26T00:00:00","2024-10-27T00:00:00","2024-10-28T00:00:00","2024-10-29T00:00:00","2024-10-30T00:00:00","2024-10-31T00:00:00","2024-11-01T00:00:00","2024-11-02T00:00:00","2024-11-03T00:00:00","2024-11-04T00:00:00","2024-11-05T00:00:00","2024-11-06T00:00:00","2024-11-07T00:00:00","2024-11-08T00:00:00","2024-11-09T00:00:00","2024-11-10T00:00:00","2024-11-11T00:00:00","2024-11-12T00:00:00","2024-11-13T00:00:00","2024-11-14T00:00:00","2024-11-15T00:00:00","2024-11-16T00:00:00","2024-11-17T00:00:00","2024-11-18T00:00:00","2024-11-19T00:00:00","2024-11-20T00:00:00","2024-11-21T00:00:00","2024-11-22T00:00:00","2024-11-23T00:00:00","2024-11-24T00:00:00","2024-11-25T00:00:00","2024-11-26T00:00:00","2024-11-27T00:00:00","2024-11-28T00:00:00","2024-11-29T00:00:00","2024-11-30T00:00:00","2024-12-01T00:00:00","2024-12-02T00:00:00","2024-12-03T00:00:00","2024-12-04T00:00:00","2024-12-05T00:00:00","2024-12-06T00:00:00","2024-12-07T00:00:00","2024-12-08T00:00:00","2024-12-09T00:00:00","2024-12-10T00:00:00","2024-12-11T00:00:00","2024-12-12T00:00:00","2024-12-13T00:00:00","2024-12-14T00:00:00","2024-12-15T00:00:00","2024-12-16T00:00:00","2024-12-17T00:00:00","2024-12-18T00:00:00","2024-12-19T00:00:00","2024-12-20T00:00:00","2024-12-21T00:00:00","2024-12-22T00:00:00","2024-12-23T00:00:00","2024-12-24T00:00:00","2024-12-25T00:00:00","2024-12-26T00:00:00","2024-12-27T00:00:00","2024-12-28T00:00:00","2024-12-29T00:00:00","2024-12-30T00:00:00","2024-12-31T00:00:00","2025-01-01T00:00:00","2025-01-02T00:00:00","2025-01-03T00:00:00","2025-01-04T00:00:00","2025-01-05T00:00:00","2025-01-06T00:00:00","2025-01-07T00:00:00","2025-01-08T00:00:00","2025-01-09T00:00:00","2025-01-10T00:00:00","2025-01-11T00:00:00","2025-01-12T00:00:00","2025-01-13T00:00:00","2025-01-14T00:00:00","2025-01-15T00:00:00","2025-01-16T00:00:00","2025-01-17T00:00:00","2025-01-18T00:00:00","2025-01-19T00:00:00","2025-01-20T00:00:00","2025-01-21T00:00:00","2025-01-22T00:00:00","2025-01-23T00:00:00","2025-01-24T00:00:00","2025-01-25T00:00:00","2025-01-26T00:00:00","2025-01-27T00:00:00","2025-01-28T00:00:00","2025-01-29T00:00:00","2025-01-30T00:00:00","2025-01-31T00:00:00","2025-02-01T00:00:00","2025-02-02T00:00:00","2025-02-03T00:00:00","2025-02-04T00:00:00","2025-02-05T00:00:00","2025-02-06T00:00:00","2025-02-07T00:00:00","2025-02-08T00:00:00","2025-02-09T00:00:00","2025-02-10T00:00:00","2025-02-11T00:00:00","2025-02-12T00:00:00","2025-02-13T00:00:00","2025-02-14T00:00:00","2025-02-15T00:00:00","2025-02-16T00:00:00","2025-02-17T00:00:00","2025-02-18T00:00:00","2025-02-19T00:00:00","2025-02-20T00:00:00","2025-02-21T00:00:00","2025-02-22T00:00:00","2025-02-23T00:00:00","2025-02-24T00:00:00","2025-02-25T00:00:00","2025-02-26T00:00:00","2025-02-27T00:00:00","2025-02-28T00:00:00","2025-03-01T00:00:00","2025-03-02T00:00:00","2025-03-03T00:00:00","2025-03-04T00:00:00","2025-03-05T00:00:00","2025-03-06T00:00:00","2025-03-07T00:00:00","2025-03-08T00:00:00","2025-03-09T00:00:00","2025-03-10T00:00:00","2025-03-11T00:00:00","2025-03-12T00:00:00","2025-03-13T00:00:00","2025-03-14T00:00:00","2025-03-15T00:00:00","2025-03-16T00:00:00","2025-03-17T00:00:00","2025-03-18T00:00:00","2025-03-19T00:00:00","2025-03-20T00:00:00","2025-03-21T00:00:00","2025-03-22T00:00:00","2025-03-23T00:00:00","2025-03-24T00:00:00","2025-03-25T00:00:00","2025-03-26T00:00:00","2025-03-27T00:00:00","2025-03-28T00:00:00","2025-03-29T00:00:00","2025-03-30T00:00:00","2025-03-31T00:00:00","2025-04-01T00:00:00","2025-04-02T00:00:00","2025-04-03T00:00:00","2025-04-04T00:00:00","2025-04-05T00:00:00","2025-04-06T00:00:00","2025-04-07T00:00:00","2025-04-08T00:00:00","2025-04-09T00:00:00","2025-04-10T00:00:00","2025-04-11T00:00:00","2025-04-12T00:00:00","2025-04-13T00:00:00","2025-04-14T00:00:00","2025-04-15T00:00:00","2025-04-16T00:00:00","2025-04-17T00:00:00","2025-04-18T00:00:00","2025-04-19T00:00:00","2025-04-20T00:00:00","2025-04-21T00:00:00","2025-04-22T00:00:00","2025-04-23T00:00:00","2025-04-24T00:00:00","2025-04-25T00:00:00","2025-04-26T00:00:00","2025-04-27T00:00:00","2025-04-28T00:00:00","2025-04-29T00:00:00","2025-04-30T00:00:00","2025-05-01T00:00:00","2025-05-02T00:00:00","2025-05-03T00:00:00","2025-05-04T00:00:00","2025-05-05T00:00:00","2025-05-06T00:00:00","2025-05-07T00:00:00","2025-05-08T00:00:00","2025-05-09T00:00:00","2025-05-10T00:00:00","2025-05-11T00:00:00","2025-05-12T00:00:00","2025-05-13T00:00:00","2025-05-14T00:00:00","2025-05-15T00:00:00","2025-05-16T00:00:00","2025-05-17T00:00:00","2025-05-18T00:00:00","2025-05-19T00:00:00","2025-05-20T00:00:00","2025-05-21T00:00:00","2025-05-22T00:00:00","2025-05-23T00:00:00","2025-05-24T00:00:00","2025-05-25T00:00:00","2025-05-26T00:00:00","2025-05-27T00:00:00","2025-05-28T00:00:00","2025-05-29T00:00:00","2025-05-30T00:00:00","2025-05-31T00:00:00","2025-06-01T00:00:00","2025-06-02T00:00:00","2025-06-03T00:00:00","2025-06-04T00:00:00","2025-06-05T00:00:00","2025-06-06T00:00:00","2025-06-07T00:00:00","2025-06-08T00:00:00","2025-06-09T00:00:00","2025-06-10T00:00:00","2025-06-11T00:00:00","2025-06-12T00:00:00","2025-06-13T00:00:00","2025-06-14T00:00:00","2025-06-15T00:00:00","2025-06-16T00:00:00","2025-06-17T00:00:00","2025-06-18T00:00:00","2025-06-19T00:00:00","2025-06-20T00:00:00","2025-06-21T00:00:00","2025-06-22T00:00:00","2025-06-23T00:00:00","2025-06-24T00:00:00","2025-06-25T00:00:00","2025-06-26T00:00:00","2025-06-27T00:00:00","2025-06-28T00:00:00","2025-06-29T00:00:00","2025-06-30T00:00:00","2025-07-01T00:00:00","2025-07-02T00:00:00","2025-07-03T00:00:00","2025-07-04T00:00:00","2025-07-05T00:00:00","2025-07-06T00:00:00","2025-07-07T00:00:00","2025-07-08T00:00:00","2025-07-09T00:00:00","2025-07-10T00:00:00","2025-07-11T00:00:00","2025-07-12T00:00:00","2025-07-13T00:00:00","2025-07-14T00:00:00","2025-07-15T00:00:00","2025-07-16T00:00:00","2025-07-17T00:00:00","2025-07-18T00:00:00","2025-07-19T00:00:00","2025-07-20T00:00:00","2025-07-21T00:00:00","2025-07-22T00:00:00","2025-07-23T00:00:00","2025-07-24T00:00:00","2025-07-25T00:00:00","2025-07-26T00:00:00","2025-07-27T00:00:00","2025-07-28T00:00:00","2025-07-29T00:00:00","2025-07-30T00:00:00","2025-07-31T00:00:00","2025-08-01T00:00:00","2025-08-02T00:00:00","2025-08-03T00:00:00","2025-08-04T00:00:00","2025-08-05T00:00:00","2025-08-06T00:00:00","2025-08-07T00:00:00","2025-08-08T00:00:00","2025-08-09T00:00:00","2025-08-10T00:00:00","2025-08-11T00:00:00","2025-08-12T00:00:00","2025-08-13T00:00:00","2025-08-14T00:00:00","2025-08-15T00:00:00","2025-08-16T00:00:00","2025-08-17T00:00:00","2025-08-18T00:00:00","2025-08-19T00:00:00","2025-08-20T00:00:00","2025-08-21T00:00:00","2025-08-22T00:00:00","2025-08-23T00:00:00","2025-08-24T00:00:00","2025-08-25T00:00:00","2025-08-26T00:00:00","2025-08-27T00:00:00","2025-08-28T00:00:00","2025-08-29T00:00:00","2025-08-30T00:00:00","2025-08-31T00:00:00","2025-09-01T00:00:00","2025-09-02T00:00:00","2025-09-03T00:00:00","2025-09-04T00:00:00","2025-09-05T00:00:00","2025-09-06T00:00:00","2025-09-07T00:00:00","2025-09-08T00:00:00","2025-09-09T00:00:00","2025-09-10T00:00:00","2025-09-11T00:00:00","2025-09-12T00:00:00","2025-09-13T00:00:00","2025-09-14T00:00:00","2025-09-15T00:00:00","2025-09-16T00:00:00","2025-09-17T00:00:00","2025-09-18T00:00:00","2025-09-19T00:00:00","2025-09-20T00:00:00","2025-09-21T00:00:00","2025-09-22T00:00:00","2025-09-23T00:00:00","2025-09-24T00:00:00","2025-09-25T00:00:00","2025-09-26T00:00:00","2025-09-27T00:00:00","2025-09-28T00:00:00","2025-09-29T00:00:00","2025-09-30T00:00:00","2025-10-01T00:00:00","2025-10-02T00:00:00","2025-10-03T00:00:00","2025-10-04T00:00:00","2025-10-05T00:00:00","2025-10-06T00:00:00","2025-10-07T00:00:00","2025-10-08T00:00:00","2025-10-09T00:00:00","2025-10-10T00:00:00","2025-10-11T00:00:00","2025-10-12T00:00:00","2025-10-13T00:00:00","2025-10-14T00:00:00","2025-10-15T00:00:00"],"xaxis":"x","y":[0.0,0.010234490482304848,-0.004722106052239328,0.016895083146856615,-0.0011209701734079536,0.008392562707655538,-0.022736471831771854,-0.0006500469574240997,-0.009904521015685952,0.02294530500419234,-0.023871719207186337,0.006495386953124127,0.013733427520678854,0.02806580779885004,0.04203301238528079,-0.00602479615569973,-0.028719229499849952,-0.010774565150034165,-0.003003430245958727,-0.00715238253385142,-0.014682513880453385,0.02274749501380202,0.09065294530360246,0.004844636615834119,0.007406238049277425,0.0010477453584205598,0.05006497329726711,0.10154140501042619,-0.004206127134415483,0.025191303597959402,-0.03404411558342624,0.04050524087082241,-0.00375511604601797,-0.008442918921754639,0.007715286049680525,0.01896542696822001,0.02130444103353124,0.04555542289568759,0.0042470825086420305,-0.012615614393054253,0.0034446515098385255,-0.05112673333034723,-0.011535655159089053,0.04404730945900237,-0.003329659127156104,0.01872905599138197,-0.009646728290057305,0.008274156497671825,-0.01519417348117258,0.0020712537997855662,0.029676039546269628,-0.016989726197883415,0.028521690839511393,-0.0019207173848239112,0.014567198363335976,-0.03834059804440526,-0.007233733835508183,0.046289879564166636,-0.011103338329527479,0.013514104232373647,0.00014583727119332757,0.03309253031330206,0.012916217755799098,-0.00036949481629566794,-0.05356101186152562,-0.024953495097224998,-0.0016343100802281851,-0.005001557729872985,-0.02169228127411338,-0.004725448497785556,0.042800010234085084,0.0065782002022376496,-0.03690818279112906,-0.01407179057310426,0.009039060541281119,-0.015981278719071623,-0.011062644136504263,0.009506665811866766,0.009371590577635924,0.026148140488576166,0.012722443652634086,0.0017576299211785607,0.0010976417378676384,0.03929061349089458,-0.05162209644605953,-0.019962274983833184,-0.027789201540270092,0.025551484281189252,-0.0018691299864078692,-0.0011080929848019672,1.6711472551778073e-05,0.022420179557139264,0.03871716717163309,-0.0026773471284613493,0.04114280201091147,0.001669748601087706,-0.029321798780760466,0.004834063922662946,0.04340718504219265,-0.023626378572642714,0.0038011129487294237,0.007375807171305482,-0.00037346006842065016,-0.021411038221822998,-0.005790016431870937,-0.006329605528613502,0.023746844710854864,0.010244355642907266,-0.022896399683704383,-0.016678712065968493,-0.030856495141148077,0.0399570708411936,-0.033000148295620035,-0.01564998790964922,0.0005439050939168855,-0.0007964206566113408,-2.264790305628317e-06,-0.00010003259641711004,0.008818389373592916,-0.01704316793016536,0.021894836911899418,-0.013027128109943775,0.009598192987589016,0.0008356906138937692,-0.014559843628242364,-0.0038813702046927023,-0.0029262575740679475,0.011089273188617632,0.018947214057701167,-0.022860980582994683,0.004462454218816081,-0.002451127478150239,-0.051186816965203885,-0.02889596234165903,-0.05470804215649505,0.00964277359532062,-0.0031548371249103813,0.01851397292625223,0.09599734858159392,-0.08632173094175022,0.013771785889272525,0.03771899323034522,-0.006651798711629242,-0.03586682950592812,-0.0072643584555524,-0.06259180046256474,-0.024361245917513652,0.050964288157419935,0.013105669673419973,-0.033204629042709044,0.03542352137586624,0.00500146680380098,-0.02110484284098013,0.017730748634636084,-0.015406832915503599,0.0487486001646702,-0.0293104253455182,-0.0031008431945065418,-0.0025738076190472414,0.023801430469765128,0.017951528988820797,0.0022083961106582617,-0.0063953911315695056,0.0030636316712566725,-0.03287736017998477,-0.01991829273037571,-0.0039041445631627925,0.001915000878034645,0.03300640933811416,-0.03180715842401194,0.0077255914482110555,0.008273053038823308,-0.00305445462054843,-0.06440989155693222,0.012374253002926494,-0.03599680964085705,0.08244667805893258,-0.03662228869242723,0.04828023526703795,0.02236127781260877,-0.01997860898873105,0.011036164356275968,-0.010257034909942009,0.005370616430659725,0.009810611827305804,-0.005853680505621295,0.008206579353063681,-0.000628439937643166,0.02796277215686449,0.07002830815051597,0.0003129688282810239,0.002856264387879559,0.009590612417023747,-0.0013616270744123415,-0.008819660687918618,0.013018625474253698,-0.008147343476467617,-0.00021861816875057283,0.023252235327595905,0.004445053306148639,-0.009629799590416765,-0.016640952934134923,0.004581985690131907,0.022116233565811383,0.0017754644824494736,0.06235185412164812,-0.0011034071380033872,0.016203357406391783,-0.006086326397470643,-0.010743221014506421,0.01271092780228944,-0.005663651466510822,0.0011045537682159434,-0.0014735138071796383,-0.00331868732874141,0.027305573791290394,-0.003784018351072893,0.010956267675634068,0.026961627429285207,0.017275140665404587,-0.0389357697362529,0.005733205324353063,0.009556093866045945,0.004739079328180074,-0.00282743320466905,-0.011279820696354248,-0.019406555486743637,-0.016402574190579222,0.006504969572125763,0.00976714924241917,0.0016529815927304181,-0.004252408511070782,-0.005895218031779392,-0.030169749282839997,0.0271420646701952,0.012179944291476064,0.00010212570269452215,0.04323238046873712,-0.00044296790111297835,-0.013907253675847775,-0.02485045695612742,0.0006259281657734483,-0.00530581637282912,0.0006786664964375522,0.013232768561933117,-0.021204490390798636,0.0003751334523636185,-0.00030599888887106186,-0.013377936611296048,-0.017015538492878735,-0.006697217937676414,0.046196553529760154,0.0044018364941795785,0.011912700295830136,-0.002373381202983915,0.0008870771102420516,0.002359660412734055,0.009922809056944759,-0.011659194254814764,-0.01418239211570127,0.03040376029844971,0.007146929285528181,-0.014245269074844358,0.0016343493351749228,0.009219668804942183,-0.0083732024448685,0.006024661137622678,0.021792281843867833,0.04088943441471793,0.01459596050592138,-0.0012934109416288253,0.014466141158864687,0.006011857730355619,-0.017987260614893863,0.009092319977646923,0.005871269512696564,-0.01219317766989969,-0.0007400700492072865,-0.00546816660258409,0.0019235449287162698,0.021052723296370646,-0.011060239457067245,-0.0023149531527343337,-0.006874493569503648,0.003562456125260516,0.012371798659216893,-0.011854169388334723,-0.0012710922904479727,-0.00017027989168405533,-0.01810387650268075,-0.02130853286831491,-0.006002606811719824,0.014608047348158681,0.00822752882096589,-0.00877491376563111,0.007831022243575125,0.021225302201597573,-0.006598714044681153,-0.0015278532459491734,0.02366182517106208,-0.004134637993707835,0.012029043872721079,0.027939999641370283,-0.041723505823612395,-0.009001296677927928,0.0013757023870595297,0.0003542120248538616,-0.010944300346511282,-0.029917213588978364,0.01307035245591548,-0.016087169442138394,0.03931746834601979,-0.012618440409482568,-0.016994064450052693,-0.02834397559269408,0.015041523095695952,-0.00560273616720941,0.011774489389774878,-0.03594996012936935,0.002780694691349561,-0.004859228208623501,0.008399966969213635,0.01857316451826163,0.004688702446187021,-0.008833318190753947,-0.0005649618436445181,-0.00409346984576231,0.008373199838440648,0.008036717196953536,-0.004264125576439959,0.021765495826905124,0.013405021996247157,0.005687954998741418,-0.0016318726534871875,-0.005148109981139015,0.00020539514702488937,0.011833877556614025,-0.002628431945523091,0.005921111184922889,-0.012716533606078717,0.0005162291731350965,-0.0035521198038208635,-0.022616111508294012,-0.0059857555100391036,0.011590591885226376,-0.038448791641434554,0.0068525552521052635,-0.0005049533361849434,0.022687225594463012,0.019319841819074535,-0.002492561397482329,0.03928127177047025,0.017792547427457617,0.013584357842897132,0.0010698163904563351,0.009194635557218778,0.010261211034997553,-0.026085283175452334,0.015090254383865354,-0.013412570819882008,-0.06981452353643813,-0.02074724283604601,0.03911892562312791,0.000283980199108802,-0.021659479663497128],"yaxis":"y","type":"scatter"},{"hovertemplate":"Coin=eth_change\u003cbr\u003eDate=%{x}\u003cbr\u003eDaily % Change=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"eth_change","line":{"color":"#EF553B","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"eth_change","orientation":"v","showlegend":true,"x":["2024-10-16T00:00:00","2024-10-17T00:00:00","2024-10-18T00:00:00","2024-10-19T00:00:00","2024-10-20T00:00:00","2024-10-21T00:00:00","2024-10-22T00:00:00","2024-10-23T00:00:00","2024-10-24T00:00:00","2024-10-25T00:00:00","2024-10-26T00:00:00","2024-10-27T00:00:00","2024-10-28T00:00:00","2024-10-29T00:00:00","2024-10-30T00:00:00","2024-10-31T00:00:00","2024-11-01T00:00:00","2024-11-02T00:00:00","2024-11-03T00:00:00","2024-11-04T00:00:00","2024-11-05T00:00:00","2024-11-06T00:00:00","2024-11-07T00:00:00","2024-11-08T00:00:00","2024-11-09T00:00:00","2024-11-10T00:00:00","2024-11-11T00:00:00","2024-11-12T00:00:00","2024-11-13T00:00:00","2024-11-14T00:00:00","2024-11-15T00:00:00","2024-11-16T00:00:00","2024-11-17T00:00:00","2024-11-18T00:00:00","2024-11-19T00:00:00","2024-11-20T00:00:00","2024-11-21T00:00:00","2024-11-22T00:00:00","2024-11-23T00:00:00","2024-11-24T00:00:00","2024-11-25T00:00:00","2024-11-26T00:00:00","2024-11-27T00:00:00","2024-11-28T00:00:00","2024-11-29T00:00:00","2024-11-30T00:00:00","2024-12-01T00:00:00","2024-12-02T00:00:00","2024-12-03T00:00:00","2024-12-04T00:00:00","2024-12-05T00:00:00","2024-12-06T00:00:00","2024-12-07T00:00:00","2024-12-08T00:00:00","2024-12-09T00:00:00","2024-12-10T00:00:00","2024-12-11T00:00:00","2024-12-12T00:00:00","2024-12-13T00:00:00","2024-12-14T00:00:00","2024-12-15T00:00:00","2024-12-16T00:00:00","2024-12-17T00:00:00","2024-12-18T00:00:00","2024-12-19T00:00:00","2024-12-20T00:00:00","2024-12-21T00:00:00","2024-12-22T00:00:00","2024-12-23T00:00:00","2024-12-24T00:00:00","2024-12-25T00:00:00","2024-12-26T00:00:00","2024-12-27T00:00:00","2024-12-28T00:00:00","2024-12-29T00:00:00","2024-12-30T00:00:00","2024-12-31T00:00:00","2025-01-01T00:00:00","2025-01-02T00:00:00","2025-01-03T00:00:00","2025-01-04T00:00:00","2025-01-05T00:00:00","2025-01-06T00:00:00","2025-01-07T00:00:00","2025-01-08T00:00:00","2025-01-09T00:00:00","2025-01-10T00:00:00","2025-01-11T00:00:00","2025-01-12T00:00:00","2025-01-13T00:00:00","2025-01-14T00:00:00","2025-01-15T00:00:00","2025-01-16T00:00:00","2025-01-17T00:00:00","2025-01-18T00:00:00","2025-01-19T00:00:00","2025-01-20T00:00:00","2025-01-21T00:00:00","2025-01-22T00:00:00","2025-01-23T00:00:00","2025-01-24T00:00:00","2025-01-25T00:00:00","2025-01-26T00:00:00","2025-01-27T00:00:00","2025-01-28T00:00:00","2025-01-29T00:00:00","2025-01-30T00:00:00","2025-01-31T00:00:00","2025-02-01T00:00:00","2025-02-02T00:00:00","2025-02-03T00:00:00","2025-02-04T00:00:00","2025-02-05T00:00:00","2025-02-06T00:00:00","2025-02-07T00:00:00","2025-02-08T00:00:00","2025-02-09T00:00:00","2025-02-10T00:00:00","2025-02-11T00:00:00","2025-02-12T00:00:00","2025-02-13T00:00:00","2025-02-14T00:00:00","2025-02-15T00:00:00","2025-02-16T00:00:00","2025-02-17T00:00:00","2025-02-18T00:00:00","2025-02-19T00:00:00","2025-02-20T00:00:00","2025-02-21T00:00:00","2025-02-22T00:00:00","2025-02-23T00:00:00","2025-02-24T00:00:00","2025-02-25T00:00:00","2025-02-26T00:00:00","2025-02-27T00:00:00","2025-02-28T00:00:00","2025-03-01T00:00:00","2025-03-02T00:00:00","2025-03-03T00:00:00","2025-03-04T00:00:00","2025-03-05T00:00:00","2025-03-06T00:00:00","2025-03-07T00:00:00","2025-03-08T00:00:00","2025-03-09T00:00:00","2025-03-10T00:00:00","2025-03-11T00:00:00","2025-03-12T00:00:00","2025-03-13T00:00:00","2025-03-14T00:00:00","2025-03-15T00:00:00","2025-03-16T00:00:00","2025-03-17T00:00:00","2025-03-18T00:00:00","2025-03-19T00:00:00","2025-03-20T00:00:00","2025-03-21T00:00:00","2025-03-22T00:00:00","2025-03-23T00:00:00","2025-03-24T00:00:00","2025-03-25T00:00:00","2025-03-26T00:00:00","2025-03-27T00:00:00","2025-03-28T00:00:00","2025-03-29T00:00:00","2025-03-30T00:00:00","2025-03-31T00:00:00","2025-04-01T00:00:00","2025-04-02T00:00:00","2025-04-03T00:00:00","2025-04-04T00:00:00","2025-04-05T00:00:00","2025-04-06T00:00:00","2025-04-07T00:00:00","2025-04-08T00:00:00","2025-04-09T00:00:00","2025-04-10T00:00:00","2025-04-11T00:00:00","2025-04-12T00:00:00","2025-04-13T00:00:00","2025-04-14T00:00:00","2025-04-15T00:00:00","2025-04-16T00:00:00","2025-04-17T00:00:00","2025-04-18T00:00:00","2025-04-19T00:00:00","2025-04-20T00:00:00","2025-04-21T00:00:00","2025-04-22T00:00:00","2025-04-23T00:00:00","2025-04-24T00:00:00","2025-04-25T00:00:00","2025-04-26T00:00:00","2025-04-27T00:00:00","2025-04-28T00:00:00","2025-04-29T00:00:00","2025-04-30T00:00:00","2025-05-01T00:00:00","2025-05-02T00:00:00","2025-05-03T00:00:00","2025-05-04T00:00:00","2025-05-05T00:00:00","2025-05-06T00:00:00","2025-05-07T00:00:00","2025-05-08T00:00:00","2025-05-09T00:00:00","2025-05-10T00:00:00","2025-05-11T00:00:00","2025-05-12T00:00:00","2025-05-13T00:00:00","2025-05-14T00:00:00","2025-05-15T00:00:00","2025-05-16T00:00:00","2025-05-17T00:00:00","2025-05-18T00:00:00","2025-05-19T00:00:00","2025-05-20T00:00:00","2025-05-21T00:00:00","2025-05-22T00:00:00","2025-05-23T00:00:00","2025-05-24T00:00:00","2025-05-25T00:00:00","2025-05-26T00:00:00","2025-05-27T00:00:00","2025-05-28T00:00:00","2025-05-29T00:00:00","2025-05-30T00:00:00","2025-05-31T00:00:00","2025-06-01T00:00:00","2025-06-02T00:00:00","2025-06-03T00:00:00","2025-06-04T00:00:00","2025-06-05T00:00:00","2025-06-06T00:00:00","2025-06-07T00:00:00","2025-06-08T00:00:00","2025-06-09T00:00:00","2025-06-10T00:00:00","2025-06-11T00:00:00","2025-06-12T00:00:00","2025-06-13T00:00:00","2025-06-14T00:00:00","2025-06-15T00:00:00","2025-06-16T00:00:00","2025-06-17T00:00:00","2025-06-18T00:00:00","2025-06-19T00:00:00","2025-06-20T00:00:00","2025-06-21T00:00:00","2025-06-22T00:00:00","2025-06-23T00:00:00","2025-06-24T00:00:00","2025-06-25T00:00:00","2025-06-26T00:00:00","2025-06-27T00:00:00","2025-06-28T00:00:00","2025-06-29T00:00:00","2025-06-30T00:00:00","2025-07-01T00:00:00","2025-07-02T00:00:00","2025-07-03T00:00:00","2025-07-04T00:00:00","2025-07-05T00:00:00","2025-07-06T00:00:00","2025-07-07T00:00:00","2025-07-08T00:00:00","2025-07-09T00:00:00","2025-07-10T00:00:00","2025-07-11T00:00:00","2025-07-12T00:00:00","2025-07-13T00:00:00","2025-07-14T00:00:00","2025-07-15T00:00:00","2025-07-16T00:00:00","2025-07-17T00:00:00","2025-07-18T00:00:00","2025-07-19T00:00:00","2025-07-20T00:00:00","2025-07-21T00:00:00","2025-07-22T00:00:00","2025-07-23T00:00:00","2025-07-24T00:00:00","2025-07-25T00:00:00","2025-07-26T00:00:00","2025-07-27T00:00:00","2025-07-28T00:00:00","2025-07-29T00:00:00","2025-07-30T00:00:00","2025-07-31T00:00:00","2025-08-01T00:00:00","2025-08-02T00:00:00","2025-08-03T00:00:00","2025-08-04T00:00:00","2025-08-05T00:00:00","2025-08-06T00:00:00","2025-08-07T00:00:00","2025-08-08T00:00:00","2025-08-09T00:00:00","2025-08-10T00:00:00","2025-08-11T00:00:00","2025-08-12T00:00:00","2025-08-13T00:00:00","2025-08-14T00:00:00","2025-08-15T00:00:00","2025-08-16T00:00:00","2025-08-17T00:00:00","2025-08-18T00:00:00","2025-08-19T00:00:00","2025-08-20T00:00:00","2025-08-21T00:00:00","2025-08-22T00:00:00","2025-08-23T00:00:00","2025-08-24T00:00:00","2025-08-25T00:00:00","2025-08-26T00:00:00","2025-08-27T00:00:00","2025-08-28T00:00:00","2025-08-29T00:00:00","2025-08-30T00:00:00","2025-08-31T00:00:00","2025-09-01T00:00:00","2025-09-02T00:00:00","2025-09-03T00:00:00","2025-09-04T00:00:00","2025-09-05T00:00:00","2025-09-06T00:00:00","2025-09-07T00:00:00","2025-09-08T00:00:00","2025-09-09T00:00:00","2025-09-10T00:00:00","2025-09-11T00:00:00","2025-09-12T00:00:00","2025-09-13T00:00:00","2025-09-14T00:00:00","2025-09-15T00:00:00","2025-09-16T00:00:00","2025-09-17T00:00:00","2025-09-18T00:00:00","2025-09-19T00:00:00","2025-09-20T00:00:00","2025-09-21T00:00:00","2025-09-22T00:00:00","2025-09-23T00:00:00","2025-09-24T00:00:00","2025-09-25T00:00:00","2025-09-26T00:00:00","2025-09-27T00:00:00","2025-09-28T00:00:00","2025-09-29T00:00:00","2025-09-30T00:00:00","2025-10-01T00:00:00","2025-10-02T00:00:00","2025-10-03T00:00:00","2025-10-04T00:00:00","2025-10-05T00:00:00","2025-10-06T00:00:00","2025-10-07T00:00:00","2025-10-08T00:00:00","2025-10-09T00:00:00","2025-10-10T00:00:00","2025-10-11T00:00:00","2025-10-12T00:00:00","2025-10-13T00:00:00","2025-10-14T00:00:00","2025-10-15T00:00:00"],"xaxis":"x","y":[0.0,0.003698629642274298,-0.0032851653424370575,0.015380091642474891,0.0025812957117505864,0.035087010659073714,-0.028154703811361204,-0.01731855527121684,-0.03644171659547313,0.004805739264826192,-0.045004029687943814,0.023649094884293786,0.01053868761866128,0.02367225654519811,0.028783178723236436,0.00719190553492477,-0.05375625837041054,-0.00036325674277593034,-0.008944547492505173,-0.01379670983611736,-0.02484044688924103,0.011027482487482532,0.12312464748096952,0.06408466325645601,0.022793818537948596,0.05710182677166231,0.019766207444602113,0.056670565585561494,-0.03316454653801881,-0.021170374364467115,-0.041381910842267944,0.011144718416901789,0.012918003663400457,-0.018617715629814624,0.04353369253760264,-0.03007209677012468,-0.012115977261337174,0.09454464611023461,-0.011342986127605315,0.019917248381806862,-0.007464326442174984,0.014423493309607904,-0.026820860472427377,0.10240203777925516,-0.02371610309099903,0.005295127126032639,0.031047836485874614,-0.0002970963003604554,-0.017512871080396897,-0.004979593283393813,0.05894927497520408,-0.01108874085303102,0.0571147663550422,-0.00317263022569525,0.003696569362771962,-0.07531985591758916,-0.02335521816953079,0.05556708148298273,0.013255224039991687,0.007368072326418007,-0.010347942507978436,0.02439094040283063,0.007962438219101253,-0.02841348094141738,-0.06473767671228559,-0.05335529325065569,0.009894224598443246,-0.03778454439032597,-0.018488688595427072,0.04235552440161161,0.02428186014713063,-0.0008704252867646201,-0.04770943764670388,0.0002468242275126542,0.020796350780994066,-0.011920351641825033,0.0006502781385180345,-0.006815399009615253,0.0037012733124741626,0.029613066512529373,0.04528555187556749,0.015561078790603977,-0.006699593669014958,0.014106645598352952,-0.0832957780525333,-0.016239868007931757,-0.0318896354908037,0.015558156618409091,0.0044094681481490205,-0.0059448184550570105,-0.03968018168802934,0.028791549078037715,0.06891384106105347,-0.03991473010763724,0.050714723840925346,-0.04836668609069761,-0.030510724010478274,0.017123125882714918,0.01929430661942888,-0.026677123260406055,0.029432315761337646,-0.006220676989446172,0.0025005439106791094,-0.02646119230071431,-0.018173618978053918,-0.03057815673766784,0.012332908497778572,0.042965597571531955,0.014820644388079174,-0.05198168957899829,-0.08394810052379098,0.005280405788791187,-0.04775598981772633,0.018308105728340074,-0.03722913536133188,-0.0235279344992686,0.004631472591273944,-0.0011630438682375122,0.010545337068468719,-0.021525203445864616,0.05118526152751479,-0.022132796090503004,0.018298265196535102,-0.011688919812731235,-0.012224961946419866,0.03082945930846326,-0.026408857086868798,0.016972252900592677,0.009868685724126802,-0.03036419238650656,0.03987746345839316,0.022728328951527432,-0.11463029698961114,-0.0031113250627299305,-0.0679118613555233,-0.008827294177888079,-0.03041601158961682,-0.01001244406473778,0.1376132215190491,-0.14663850091710728,0.01084508664199979,0.03218386817986585,-0.017428239233596488,-0.027957293590536336,0.027677074121490675,-0.08306094610001158,-0.06848000791755038,0.022450267966023896,-0.005545583525722431,-0.025049105147106454,0.025698659983788064,0.015240452128442383,-0.026818088987900612,0.021940776107384874,0.0018728381253427795,0.0661902075005667,-0.03877115137927811,-0.008230076560816424,0.0076433280037870865,0.010862141620890275,0.03832608721916109,-0.004399440617589456,-0.02838390030857363,-0.0032738808091657967,-0.05310531734824542,-0.03565934936881565,-0.01308532041506194,0.01045192650523985,0.045477300174222135,-0.058414020814916534,0.012542069194536598,-0.0020918864878964882,-0.002504820240870509,-0.13000663476244445,-0.011889982331533155,-0.05434050640417132,0.12992888211166798,-0.08336948670722155,0.029005994887314035,0.04956910422712735,-0.030646439218754762,0.016372118087241372,-0.020795604635215792,-0.006370280356755242,0.0036566337971957186,0.0035839946517144394,0.01629714480944333,-0.018321553451012162,-0.005054347396976744,0.1155410934402672,0.019471082441651077,-0.013699973138980859,0.010967419371306741,0.018152606734064936,-0.015142012643862612,0.0032391686666664032,-0.0014058716996760978,-0.0016263496263845267,0.024974108412452622,0.0013993834119265802,-0.003761037900705144,-0.01436129221875393,0.006552734072905686,-0.0021075583011204158,-0.003222039599899418,0.21390965119707794,0.06545746001411668,0.10347404039304542,-0.02949804491545882,-0.00599924378648109,0.0739090120013175,-0.027243520685371947,-0.023589879610722342,0.0008222271078601739,-0.027249252305539762,-0.003924522944547926,0.02500613855736411,-0.0010745198672563738,0.013736974015593484,0.038381836840831296,-0.05169175016896532,0.0038213836072833463,0.006790875388675621,0.006107236883254874,0.038998588685420055,0.005324137811819174,-0.01611505850326722,-0.04126746183953167,0.003124034362170569,0.0023564053153362075,0.02813156440603448,-0.005467330832438111,0.005730845973636711,-0.07230546803203086,0.02469559491552209,0.018089763906310452,-0.0069302647254069205,0.070239627156502,0.04599739842166928,-0.011524294021406867,-0.044298323405073115,-0.02868669078326269,-0.016677371818906828,0.005436070575271845,0.005292408400150661,-0.018093391255183944,0.0025235611857870044,0.00033544431683596443,-0.04618377496573289,-0.05616398328568506,-0.019005378133615802,0.08820525446309513,0.009340179297428142,-0.011981216078894796,-0.0009080325703308967,0.0033119334419171587,0.005820278915691368,0.026889903131916304,-0.005784424717256043,-0.033392223386246256,0.0702518975997013,0.00624090538864297,-0.031232338187302755,0.003245143719112553,0.021442543987632456,-0.01078281874312459,0.0283627091171057,0.05994533722770434,0.06343069191248163,0.0035290596066006596,-0.005370272842392554,0.010636866493811459,0.012747420071729243,0.04013377773043292,0.07502439283244255,0.03377435288854613,0.01879278173218646,0.013249850812038222,0.04570743541051758,0.0018219635076239804,-0.004916527234283152,-0.031195353111977187,0.021590977399566613,0.003943171179066063,0.005205007035794962,0.03251720546123971,-0.02013935748529394,0.0006060067293049975,0.004967068987209222,-0.029088949175094525,-0.05775043773575472,-0.02460206835389167,0.02945930982835221,0.06236778447817004,-0.02779189172390828,0.019821350424031436,0.061675405697104946,0.026005941598016946,0.06294237176257167,-0.0028065787933029274,-0.005822704177729565,0.08938305197530694,0.03404592919977101,-0.04394968613498573,-0.027174157929717335,-0.0008363671264720596,0.013619484481446564,-0.03785107855647929,-0.05623452956777608,0.06282883235291381,-0.024489830719807704,0.14316386330714104,-0.011459695290799488,0.0008850386889625028,-0.08297905537660588,0.05037935697663998,-0.022211283387660985,0.0016477875247613571,-0.03176927115971784,0.002062579448110613,0.0035604445152379594,-0.019533055475317584,0.005264471039882146,0.028667339533193337,-0.034107184293483916,0.0019820067328790714,-0.007779543913237208,0.0072365084782224365,0.0013134849236462465,-7.957811210479449e-05,0.008849158629811615,0.02572577551966071,0.055955343687221326,-0.008737199879522262,-0.012407298238844122,-0.018556429688801113,-0.004415831558329586,0.019426505109273684,-0.00024654053122374897,-0.02617442199904152,0.0025321664990600734,-0.006454626577710898,-0.05679916372041682,-0.008038479000870402,-0.004208574247208885,-0.06884000096808196,0.04505094027178291,-0.004689127757284806,0.03077826208690726,0.017811680648202932,-0.016932846936472568,0.04819266733212091,0.03224120869726166,0.007081351030501226,-0.006212115408068097,0.006153419203929866,0.03849345986546693,-0.05007393376049496,0.016444575718186805,-0.035102336172447846,-0.12200946876849528,-0.02252943898796045,0.10949245988798384,0.02079177450341385,-0.031335148769282006],"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Date"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Daily % Change"}},"legend":{"title":{"text":""},"tracegroupgap":0},"title":{"text":"Daily % Change in Cryptocurrency Prices","font":{"size":20,"family":"Arial"}},"hovermode":"x unified","width":900,"height":500},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('1199d50c-3573-42ec-9bb4-34055fd1daf2');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };                });            </script>        </div>
+</div>
+</div>
+<div id="3fed8092" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.graph_objects <span class="im">as</span> go</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>merged_df[<span class="st">"btc_rolling"</span>] <span class="op">=</span> merged_df[<span class="st">"btc_change"</span>].rolling(window<span class="op">=</span><span class="dv">7</span>).mean()</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>merged_df[<span class="st">"sentiment_rolling"</span>] <span class="op">=</span> merged_df[<span class="st">"sentiment_score"</span>].rolling(window<span class="op">=</span><span class="dv">7</span>).mean()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Dual-axis line chart</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>fig3 <span class="op">=</span> go.Figure()</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># BTC Rolling % Change</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>fig3.add_trace(go.Scatter(</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span>merged_df[<span class="st">"date"</span>],</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span>merged_df[<span class="st">"btc_rolling"</span>],</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"BTC Rolling % Change"</span>,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span><span class="st">"#1f77b4"</span>, width<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Sentiment Rolling Score</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>fig3.add_trace(go.Scatter(</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span>merged_df[<span class="st">"date"</span>],</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span>merged_df[<span class="st">"sentiment_rolling"</span>],</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">"Sentiment (7-day Avg)"</span>,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span><span class="st">"#ff7f0e"</span>, width<span class="op">=</span><span class="dv">2</span>, dash<span class="op">=</span><span class="st">"dot"</span>),</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    yaxis<span class="op">=</span><span class="st">"y2"</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Layout</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>fig3.update_layout(</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Bitcoin vs Sentiment (7-Day Rolling Averages)"</span>,</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    xaxis<span class="op">=</span><span class="bu">dict</span>(title<span class="op">=</span><span class="st">"Date"</span>),</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    yaxis<span class="op">=</span><span class="bu">dict</span>(title<span class="op">=</span><span class="st">"BTC Daily % Change (7-day avg)"</span>, side<span class="op">=</span><span class="st">"left"</span>),</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    yaxis2<span class="op">=</span><span class="bu">dict</span>(title<span class="op">=</span><span class="st">"Sentiment Score (7-day avg)"</span>, overlaying<span class="op">=</span><span class="st">"y"</span>, side<span class="op">=</span><span class="st">"right"</span>),</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    legend<span class="op">=</span><span class="bu">dict</span>(x<span class="op">=</span><span class="fl">0.02</span>, y<span class="op">=</span><span class="fl">0.98</span>),</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    template<span class="op">=</span><span class="st">"plotly_white"</span>,</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    hovermode<span class="op">=</span><span class="st">"x unified"</span>,</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="dv">900</span>,</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    height<span class="op">=</span><span class="dv">500</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>fig3.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>                            <div id="f4e8e541-af37-4299-9612-c898e9927915" class="plotly-graph-div" style="height:500px; width:900px;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("f4e8e541-af37-4299-9612-c898e9927915")) {                    Plotly.newPlot(                        "f4e8e541-af37-4299-9612-c898e9927915",                        [{"line":{"color":"#1f77b4","width":2},"name":"BTC Rolling % Change","x":["2024-10-16T00:00:00","2024-10-17T00:00:00","2024-10-18T00:00:00","2024-10-19T00:00:00","2024-10-20T00:00:00","2024-10-21T00:00:00","2024-10-22T00:00:00","2024-10-23T00:00:00","2024-10-24T00:00:00","2024-10-25T00:00:00","2024-10-26T00:00:00","2024-10-27T00:00:00","2024-10-28T00:00:00","2024-10-29T00:00:00","2024-10-30T00:00:00","2024-10-31T00:00:00","2024-11-01T00:00:00","2024-11-02T00:00:00","2024-11-03T00:00:00","2024-11-04T00:00:00","2024-11-05T00:00:00","2024-11-06T00:00:00","2024-11-07T00:00:00","2024-11-08T00:00:00","2024-11-09T00:00:00","2024-11-10T00:00:00","2024-11-11T00:00:00","2024-11-12T00:00:00","2024-11-13T00:00:00","2024-11-14T00:00:00","2024-11-15T00:00:00","2024-11-16T00:00:00","2024-11-17T00:00:00","2024-11-18T00:00:00","2024-11-19T00:00:00","2024-11-20T00:00:00","2024-11-21T00:00:00","2024-11-22T00:00:00","2024-11-23T00:00:00","2024-11-24T00:00:00","2024-11-25T00:00:00","2024-11-26T00:00:00","2024-11-27T00:00:00","2024-11-28T00:00:00","2024-11-29T00:00:00","2024-11-30T00:00:00","2024-12-01T00:00:00","2024-12-02T00:00:00","2024-12-03T00:00:00","2024-12-04T00:00:00","2024-12-05T00:00:00","2024-12-06T00:00:00","2024-12-07T00:00:00","2024-12-08T00:00:00","2024-12-09T00:00:00","2024-12-10T00:00:00","2024-12-11T00:00:00","2024-12-12T00:00:00","2024-12-13T00:00:00","2024-12-14T00:00:00","2024-12-15T00:00:00","2024-12-16T00:00:00","2024-12-17T00:00:00","2024-12-18T00:00:00","2024-12-19T00:00:00","2024-12-20T00:00:00","2024-12-21T00:00:00","2024-12-22T00:00:00","2024-12-23T00:00:00","2024-12-24T00:00:00","2024-12-25T00:00:00","2024-12-26T00:00:00","2024-12-27T00:00:00","2024-12-28T00:00:00","2024-12-29T00:00:00","2024-12-30T00:00:00","2024-12-31T00:00:00","2025-01-01T00:00:00","2025-01-02T00:00:00","2025-01-03T00:00:00","2025-01-04T00:00:00","2025-01-05T00:00:00","2025-01-06T00:00:00","2025-01-07T00:00:00","2025-01-08T00:00:00","2025-01-09T00:00:00","2025-01-10T00:00:00","2025-01-11T00:00:00","2025-01-12T00:00:00","2025-01-13T00:00:00","2025-01-14T00:00:00","2025-01-15T00:00:00","2025-01-16T00:00:00","2025-01-17T00:00:00","2025-01-18T00:00:00","2025-01-19T00:00:00","2025-01-20T00:00:00","2025-01-21T00:00:00","2025-01-22T00:00:00","2025-01-23T00:00:00","2025-01-24T00:00:00","2025-01-25T00:00:00","2025-01-26T00:00:00","2025-01-27T00:00:00","2025-01-28T00:00:00","2025-01-29T00:00:00","2025-01-30T00:00:00","2025-01-31T00:00:00","2025-02-01T00:00:00","2025-02-02T00:00:00","2025-02-03T00:00:00","2025-02-04T00:00:00","2025-02-05T00:00:00","2025-02-06T00:00:00","2025-02-07T00:00:00","2025-02-08T00:00:00","2025-02-09T00:00:00","2025-02-10T00:00:00","2025-02-11T00:00:00","2025-02-12T00:00:00","2025-02-13T00:00:00","2025-02-14T00:00:00","2025-02-15T00:00:00","2025-02-16T00:00:00","2025-02-17T00:00:00","2025-02-18T00:00:00","2025-02-19T00:00:00","2025-02-20T00:00:00","2025-02-21T00:00:00","2025-02-22T00:00:00","2025-02-23T00:00:00","2025-02-24T00:00:00","2025-02-25T00:00:00","2025-02-26T00:00:00","2025-02-27T00:00:00","2025-02-28T00:00:00","2025-03-01T00:00:00","2025-03-02T00:00:00","2025-03-03T00:00:00","2025-03-04T00:00:00","2025-03-05T00:00:00","2025-03-06T00:00:00","2025-03-07T00:00:00","2025-03-08T00:00:00","2025-03-09T00:00:00","2025-03-10T00:00:00","2025-03-11T00:00:00","2025-03-12T00:00:00","2025-03-13T00:00:00","2025-03-14T00:00:00","2025-03-15T00:00:00","2025-03-16T00:00:00","2025-03-17T00:00:00","2025-03-18T00:00:00","2025-03-19T00:00:00","2025-03-20T00:00:00","2025-03-21T00:00:00","2025-03-22T00:00:00","2025-03-23T00:00:00","2025-03-24T00:00:00","2025-03-25T00:00:00","2025-03-26T00:00:00","2025-03-27T00:00:00","2025-03-28T00:00:00","2025-03-29T00:00:00","2025-03-30T00:00:00","2025-03-31T00:00:00","2025-04-01T00:00:00","2025-04-02T00:00:00","2025-04-03T00:00:00","2025-04-04T00:00:00","2025-04-05T00:00:00","2025-04-06T00:00:00","2025-04-07T00:00:00","2025-04-08T00:00:00","2025-04-09T00:00:00","2025-04-10T00:00:00","2025-04-11T00:00:00","2025-04-12T00:00:00","2025-04-13T00:00:00","2025-04-14T00:00:00","2025-04-15T00:00:00","2025-04-16T00:00:00","2025-04-17T00:00:00","2025-04-18T00:00:00","2025-04-19T00:00:00","2025-04-20T00:00:00","2025-04-21T00:00:00","2025-04-22T00:00:00","2025-04-23T00:00:00","2025-04-24T00:00:00","2025-04-25T00:00:00","2025-04-26T00:00:00","2025-04-27T00:00:00","2025-04-28T00:00:00","2025-04-29T00:00:00","2025-04-30T00:00:00","2025-05-01T00:00:00","2025-05-02T00:00:00","2025-05-03T00:00:00","2025-05-04T00:00:00","2025-05-05T00:00:00","2025-05-06T00:00:00","2025-05-07T00:00:00","2025-05-08T00:00:00","2025-05-09T00:00:00","2025-05-10T00:00:00","2025-05-11T00:00:00","2025-05-12T00:00:00","2025-05-13T00:00:00","2025-05-14T00:00:00","2025-05-15T00:00:00","2025-05-16T00:00:00","2025-05-17T00:00:00","2025-05-18T00:00:00","2025-05-19T00:00:00","2025-05-20T00:00:00","2025-05-21T00:00:00","2025-05-22T00:00:00","2025-05-23T00:00:00","2025-05-24T00:00:00","2025-05-25T00:00:00","2025-05-26T00:00:00","2025-05-27T00:00:00","2025-05-28T00:00:00","2025-05-29T00:00:00","2025-05-30T00:00:00","2025-05-31T00:00:00","2025-06-01T00:00:00","2025-06-02T00:00:00","2025-06-03T00:00:00","2025-06-04T00:00:00","2025-06-05T00:00:00","2025-06-06T00:00:00","2025-06-07T00:00:00","2025-06-08T00:00:00","2025-06-09T00:00:00","2025-06-10T00:00:00","2025-06-11T00:00:00","2025-06-12T00:00:00","2025-06-13T00:00:00","2025-06-14T00:00:00","2025-06-15T00:00:00","2025-06-16T00:00:00","2025-06-17T00:00:00","2025-06-18T00:00:00","2025-06-19T00:00:00","2025-06-20T00:00:00","2025-06-21T00:00:00","2025-06-22T00:00:00","2025-06-23T00:00:00","2025-06-24T00:00:00","2025-06-25T00:00:00","2025-06-26T00:00:00","2025-06-27T00:00:00","2025-06-28T00:00:00","2025-06-29T00:00:00","2025-06-30T00:00:00","2025-07-01T00:00:00","2025-07-02T00:00:00","2025-07-03T00:00:00","2025-07-04T00:00:00","2025-07-05T00:00:00","2025-07-06T00:00:00","2025-07-07T00:00:00","2025-07-08T00:00:00","2025-07-09T00:00:00","2025-07-10T00:00:00","2025-07-11T00:00:00","2025-07-12T00:00:00","2025-07-13T00:00:00","2025-07-14T00:00:00","2025-07-15T00:00:00","2025-07-16T00:00:00","2025-07-17T00:00:00","2025-07-18T00:00:00","2025-07-19T00:00:00","2025-07-20T00:00:00","2025-07-21T00:00:00","2025-07-22T00:00:00","2025-07-23T00:00:00","2025-07-24T00:00:00","2025-07-25T00:00:00","2025-07-26T00:00:00","2025-07-27T00:00:00","2025-07-28T00:00:00","2025-07-29T00:00:00","2025-07-30T00:00:00","2025-07-31T00:00:00","2025-08-01T00:00:00","2025-08-02T00:00:00","2025-08-03T00:00:00","2025-08-04T00:00:00","2025-08-05T00:00:00","2025-08-06T00:00:00","2025-08-07T00:00:00","2025-08-08T00:00:00","2025-08-09T00:00:00","2025-08-10T00:00:00","2025-08-11T00:00:00","2025-08-12T00:00:00","2025-08-13T00:00:00","2025-08-14T00:00:00","2025-08-15T00:00:00","2025-08-16T00:00:00","2025-08-17T00:00:00","2025-08-18T00:00:00","2025-08-19T00:00:00","2025-08-20T00:00:00","2025-08-21T00:00:00","2025-08-22T00:00:00","2025-08-23T00:00:00","2025-08-24T00:00:00","2025-08-25T00:00:00","2025-08-26T00:00:00","2025-08-27T00:00:00","2025-08-28T00:00:00","2025-08-29T00:00:00","2025-08-30T00:00:00","2025-08-31T00:00:00","2025-09-01T00:00:00","2025-09-02T00:00:00","2025-09-03T00:00:00","2025-09-04T00:00:00","2025-09-05T00:00:00","2025-09-06T00:00:00","2025-09-07T00:00:00","2025-09-08T00:00:00","2025-09-09T00:00:00","2025-09-10T00:00:00","2025-09-11T00:00:00","2025-09-12T00:00:00","2025-09-13T00:00:00","2025-09-14T00:00:00","2025-09-15T00:00:00","2025-09-16T00:00:00","2025-09-17T00:00:00","2025-09-18T00:00:00","2025-09-19T00:00:00","2025-09-20T00:00:00","2025-09-21T00:00:00","2025-09-22T00:00:00","2025-09-23T00:00:00","2025-09-24T00:00:00","2025-09-25T00:00:00","2025-09-26T00:00:00","2025-09-27T00:00:00","2025-09-28T00:00:00","2025-09-29T00:00:00","2025-09-30T00:00:00","2025-10-01T00:00:00","2025-10-02T00:00:00","2025-10-03T00:00:00","2025-10-04T00:00:00","2025-10-05T00:00:00","2025-10-06T00:00:00","2025-10-07T00:00:00","2025-10-08T00:00:00","2025-10-09T00:00:00","2025-10-10T00:00:00","2025-10-11T00:00:00","2025-10-12T00:00:00","2025-10-13T00:00:00","2025-10-14T00:00:00","2025-10-15T00:00:00"],"y":[null,null,null,null,null,null,0.0009917983256282664,0.0008989344745676808,-0.0019780671680024336,0.001974420125773519,-0.0038494087819469025,-0.0027613577638708913,-0.0019983770762961317,0.005259091442364139,0.011356671348464837,0.011910917757034298,0.004530269970742541,0.006401291978907138,0.005044318093323873,0.0020606309426766905,-0.004046272154366656,-0.006801346064577908,0.007009759858179547,0.011804597874705844,0.014401855474607499,0.014980594846661683,0.02315450282253576,0.03975791980694713,0.035907402357201766,0.02655573925639562,0.021000203227929854,0.02572863220243628,0.025042509144659348,0.01668423882765624,0.003280507547549716,0.006590729562211929,0.006035463481579335,0.01740682612145274,0.012227089212569828,0.010961303734421788,0.01265952808179224,0.004253525313216845,-0.00010377213354159245,0.0031452090700971403,-0.0038383740760233875,-0.0017695207213462532,-0.001345394135203832,-0.0006554648512276463,0.004477757984368732,0.006421602121350821,0.004368563562389001,0.002417125409427956,0.0038160732448750162,0.004919789088479787,0.005818795069288951,0.0025121629888271396,0.0011828790409280326,0.003556284757770462,0.004397197310392739,0.002253256366515918,0.0025484784602326665,0.005194954453084964,0.012517356710257015,0.013497962284430232,-0.0007664507763829478,-0.002745044600339736,-0.004909103787854284,-0.005644445930863757,-0.01347084758620882,-0.0159910856224352,-0.009824013472380806,-0.0012326974632717671,-0.0029405099909723476,-0.004717292918526073,-0.0027114903083612007,-0.0018956328004980927,-0.0028009464631721936,-0.007557138523489096,-0.007158082755575057,0.0018499634272399756,0.005677711173774025,0.00463750679947366,0.007077352579036411,0.014270675097236245,0.0055379947746753465,0.0013474425516083308,-0.006357892023941135,-0.004525171934147539,-0.0050432804923741725,-0.005358385452755544,-0.010968942883947373,-0.00039147488349040264,0.007991302567290495,0.011578710340406029,0.01380604144465206,0.014311595528579999,0.010281066129157357,0.010969259336316095,0.013967402977038008,0.0050611821564271785,0.005986676453168717,0.0011628200475107184,0.0008709330947238105,0.002001041746000592,0.0004833159810671799,-0.006621939814762271,0.00014566351145166894,0.001066126753477075,-0.0032584742258100485,-0.005587795939745455,-0.006937146928220466,-0.0004018487463541038,-0.004211926284497894,-0.009840045230284191,-0.01122582388013996,-0.008068684019126669,-0.005686334408317688,-0.0012925540447846931,-0.005740937111584791,-0.003461368487948408,0.0019021779151299687,-3.6541113992982766e-05,0.001448403692321354,0.001568111607206982,-0.0004975756830537684,-0.0023118270513802852,-0.000295125571937798,-0.0018387775324066244,0.002728985634399796,-0.0019080391613978756,-0.0013899300749804025,0.0003398865178899012,-0.0064180344478974105,-0.010127992271838995,-0.019527608749712235,-0.020856814530052312,-0.018041651178897413,-0.01603429136354939,-0.001970223355014511,-0.006989496780235416,-0.000894104175816622,0.012309758022303417,0.009981961978453437,0.005308820209736617,0.0016262014409073838,-0.02102939127968671,-0.012177893419081487,-0.006864678809346143,-0.010380867888906893,-0.014174129364775436,-0.0039897935245190985,-0.002237532773182901,0.003689175458472043,0.009702317537350577,0.0002207288126472148,0.005312576025682961,0.005868890839567368,0.0003654101866569702,-0.0007167718737499186,0.005698410027785118,0.005729950078382935,0.00824641136783463,0.0003686983255146714,0.004993563613625367,0.000739775472842763,-0.0017380081144898751,-0.005695947404908149,-0.007986879992163314,-0.0035871638168124714,-0.00721741628716139,-0.006551422033310764,-0.0006727915734810384,0.001736328156494287,-0.006907349985472774,-0.005413171110488224,-0.015270773821769825,0.0010512028186508188,-0.005284208630011793,0.000431103116876013,0.00406192203589847,0.010409248117070067,0.01021809259611999,0.013895203271964997,0.0028843373250688753,0.00951760882788788,0.0017841922889365591,-0.0002379074909984537,0.0025264023734426727,0.004944489202098176,0.016413823925020745,0.015691302838966643,0.014697824633334324,0.016904152193712187,0.015537265561215612,0.01436709116831912,0.01223221307080329,0.0010642628383770645,0.0009883218388011222,0.0039020319730463143,0.003166952100064156,0.00198578459777781,0.0008684571340326233,-0.00033677712084191825,0.003986591028055082,0.004271459978226517,0.009857119805948262,0.00906448259964083,0.012754933599184908,0.014262737390136948,0.012073422146617187,0.010729807037542624,0.009667076187691153,0.0009174618514865562,0.0008645894701756632,-0.0019242740634147929,0.002845997392122498,0.0038401692011844307,0.003589503468805092,0.008250257596775954,0.010560341439231473,0.005208590592221007,0.006501718114091647,0.003966078124771011,0.005183663507521434,0.0032145633817638464,-0.002248500636184647,-0.007488742943634393,-0.004269715008538154,-0.004159462973142054,-0.0041293122050887355,-0.004570183310152972,-0.004773751211067505,-0.004004522258985383,-0.0055421213727134344,0.0006785413216829113,0.0014892519958758113,0.00010853434734371868,0.006048448472487533,0.006592654273910077,0.005448077753328879,0.006207976657144961,0.0024199571565132827,-7.80086526731719e-05,4.354317861546672e-06,-0.004281304525967596,-0.007247236310208405,-0.0052068952918924915,-0.0017005441394272974,-0.0037010962504372253,-0.005373913696158599,-0.006427611472460594,-0.0017184993341995889,0.0019395473636544416,0.0035877711984353727,0.0032924308678478225,0.005330289970924694,0.008098175528869378,0.010472465099529546,0.0022073582731617003,-0.00044753152824984966,0.0021940484721243753,0.0035540928276261035,0.0013923290868994734,0.0012887132186767403,0.0011882646112478007,0.0016576920126686958,0.004544413906000688,0.0033142026982032773,0.008134560573801812,0.012254736228196918,0.011836484760082098,0.012585980810642454,0.014640989407103042,0.01121071487102925,0.009396434604426265,0.004393839618423212,0.000566819879020202,0.0006458685779375647,-0.002201889673697975,-0.002785934359646453,0.002791206199105619,-8.773086299640465e-05,-0.0012571912437722471,-0.0004973792294299553,0.00011726736692258781,0.0026658338328941567,0.0006975889304583006,-0.002491527581944359,-0.0009358190726039035,-0.0031913795511676773,-0.005253385165283572,-0.006619822727709335,-0.006300358629289079,-0.0034315445993889915,-0.004503519095843725,-0.0033604759336638423,0.0022579781669473465,0.004359380856037883,0.004998631365433691,0.006292028197277033,0.0045260043666093585,0.007497998314945385,0.010370709371773265,0.0013780225110289837,0.0010347964205651586,0.0014495900824235447,-0.0018800689384633434,-0.002852877846006693,-0.008845200340535184,-0.010969435652743014,-0.007307101883961014,-0.00040442116625419696,-0.002403584422903068,-0.004881909633604005,-0.007367577525915833,-0.0009449008566766448,-0.0036124849456944863,0.00036775203029312413,-0.010384737751905324,-0.008184861308929306,-0.006451313274439422,-0.0012021786227383194,-0.000697658419514651,0.0007725470966848391,-0.0021714254148192786,0.002883574340284269,0.001901550834982573,0.00379189769884888,0.003740004874240294,0.00047753486071149584,0.0029170767722426533,0.0060939825132428115,0.006987256347869374,0.0073389130896229626,0.005407297401111582,0.004288537108264633,0.006588251841558058,0.0031034050169254567,0.0020342749010219896,-0.0005949377568094581,-0.00028806606729198895,-6.0067470532253e-05,-0.0033202827070063817,-0.005865944573671115,-0.0038346554549926193,-0.010173213001615111,-0.0073776288790173995,-0.007523512094634548,-0.0037750341805939946,0.0022158162947443693,0.002714844025109623,0.006670655437287319,0.014705132447129057,0.015666818531527897,0.015891785635333795,0.013964272772870332,0.012670182660859333,0.009299793835435046,0.005843934208777205,0.0013860601734429728,-0.010528065737890637,-0.01364478848453383,-0.009369889903689668,-0.010795208594530916,-0.010162950949965888],"type":"scatter"},{"line":{"color":"#ff7f0e","dash":"dot","width":2},"name":"Sentiment (7-day Avg)","x":["2024-10-16T00:00:00","2024-10-17T00:00:00","2024-10-18T00:00:00","2024-10-19T00:00:00","2024-10-20T00:00:00","2024-10-21T00:00:00","2024-10-22T00:00:00","2024-10-23T00:00:00","2024-10-24T00:00:00","2024-10-25T00:00:00","2024-10-26T00:00:00","2024-10-27T00:00:00","2024-10-28T00:00:00","2024-10-29T00:00:00","2024-10-30T00:00:00","2024-10-31T00:00:00","2024-11-01T00:00:00","2024-11-02T00:00:00","2024-11-03T00:00:00","2024-11-04T00:00:00","2024-11-05T00:00:00","2024-11-06T00:00:00","2024-11-07T00:00:00","2024-11-08T00:00:00","2024-11-09T00:00:00","2024-11-10T00:00:00","2024-11-11T00:00:00","2024-11-12T00:00:00","2024-11-13T00:00:00","2024-11-14T00:00:00","2024-11-15T00:00:00","2024-11-16T00:00:00","2024-11-17T00:00:00","2024-11-18T00:00:00","2024-11-19T00:00:00","2024-11-20T00:00:00","2024-11-21T00:00:00","2024-11-22T00:00:00","2024-11-23T00:00:00","2024-11-24T00:00:00","2024-11-25T00:00:00","2024-11-26T00:00:00","2024-11-27T00:00:00","2024-11-28T00:00:00","2024-11-29T00:00:00","2024-11-30T00:00:00","2024-12-01T00:00:00","2024-12-02T00:00:00","2024-12-03T00:00:00","2024-12-04T00:00:00","2024-12-05T00:00:00","2024-12-06T00:00:00","2024-12-07T00:00:00","2024-12-08T00:00:00","2024-12-09T00:00:00","2024-12-10T00:00:00","2024-12-11T00:00:00","2024-12-12T00:00:00","2024-12-13T00:00:00","2024-12-14T00:00:00","2024-12-15T00:00:00","2024-12-16T00:00:00","2024-12-17T00:00:00","2024-12-18T00:00:00","2024-12-19T00:00:00","2024-12-20T00:00:00","2024-12-21T00:00:00","2024-12-22T00:00:00","2024-12-23T00:00:00","2024-12-24T00:00:00","2024-12-25T00:00:00","2024-12-26T00:00:00","2024-12-27T00:00:00","2024-12-28T00:00:00","2024-12-29T00:00:00","2024-12-30T00:00:00","2024-12-31T00:00:00","2025-01-01T00:00:00","2025-01-02T00:00:00","2025-01-03T00:00:00","2025-01-04T00:00:00","2025-01-05T00:00:00","2025-01-06T00:00:00","2025-01-07T00:00:00","2025-01-08T00:00:00","2025-01-09T00:00:00","2025-01-10T00:00:00","2025-01-11T00:00:00","2025-01-12T00:00:00","2025-01-13T00:00:00","2025-01-14T00:00:00","2025-01-15T00:00:00","2025-01-16T00:00:00","2025-01-17T00:00:00","2025-01-18T00:00:00","2025-01-19T00:00:00","2025-01-20T00:00:00","2025-01-21T00:00:00","2025-01-22T00:00:00","2025-01-23T00:00:00","2025-01-24T00:00:00","2025-01-25T00:00:00","2025-01-26T00:00:00","2025-01-27T00:00:00","2025-01-28T00:00:00","2025-01-29T00:00:00","2025-01-30T00:00:00","2025-01-31T00:00:00","2025-02-01T00:00:00","2025-02-02T00:00:00","2025-02-03T00:00:00","2025-02-04T00:00:00","2025-02-05T00:00:00","2025-02-06T00:00:00","2025-02-07T00:00:00","2025-02-08T00:00:00","2025-02-09T00:00:00","2025-02-10T00:00:00","2025-02-11T00:00:00","2025-02-12T00:00:00","2025-02-13T00:00:00","2025-02-14T00:00:00","2025-02-15T00:00:00","2025-02-16T00:00:00","2025-02-17T00:00:00","2025-02-18T00:00:00","2025-02-19T00:00:00","2025-02-20T00:00:00","2025-02-21T00:00:00","2025-02-22T00:00:00","2025-02-23T00:00:00","2025-02-24T00:00:00","2025-02-25T00:00:00","2025-02-26T00:00:00","2025-02-27T00:00:00","2025-02-28T00:00:00","2025-03-01T00:00:00","2025-03-02T00:00:00","2025-03-03T00:00:00","2025-03-04T00:00:00","2025-03-05T00:00:00","2025-03-06T00:00:00","2025-03-07T00:00:00","2025-03-08T00:00:00","2025-03-09T00:00:00","2025-03-10T00:00:00","2025-03-11T00:00:00","2025-03-12T00:00:00","2025-03-13T00:00:00","2025-03-14T00:00:00","2025-03-15T00:00:00","2025-03-16T00:00:00","2025-03-17T00:00:00","2025-03-18T00:00:00","2025-03-19T00:00:00","2025-03-20T00:00:00","2025-03-21T00:00:00","2025-03-22T00:00:00","2025-03-23T00:00:00","2025-03-24T00:00:00","2025-03-25T00:00:00","2025-03-26T00:00:00","2025-03-27T00:00:00","2025-03-28T00:00:00","2025-03-29T00:00:00","2025-03-30T00:00:00","2025-03-31T00:00:00","2025-04-01T00:00:00","2025-04-02T00:00:00","2025-04-03T00:00:00","2025-04-04T00:00:00","2025-04-05T00:00:00","2025-04-06T00:00:00","2025-04-07T00:00:00","2025-04-08T00:00:00","2025-04-09T00:00:00","2025-04-10T00:00:00","2025-04-11T00:00:00","2025-04-12T00:00:00","2025-04-13T00:00:00","2025-04-14T00:00:00","2025-04-15T00:00:00","2025-04-16T00:00:00","2025-04-17T00:00:00","2025-04-18T00:00:00","2025-04-19T00:00:00","2025-04-20T00:00:00","2025-04-21T00:00:00","2025-04-22T00:00:00","2025-04-23T00:00:00","2025-04-24T00:00:00","2025-04-25T00:00:00","2025-04-26T00:00:00","2025-04-27T00:00:00","2025-04-28T00:00:00","2025-04-29T00:00:00","2025-04-30T00:00:00","2025-05-01T00:00:00","2025-05-02T00:00:00","2025-05-03T00:00:00","2025-05-04T00:00:00","2025-05-05T00:00:00","2025-05-06T00:00:00","2025-05-07T00:00:00","2025-05-08T00:00:00","2025-05-09T00:00:00","2025-05-10T00:00:00","2025-05-11T00:00:00","2025-05-12T00:00:00","2025-05-13T00:00:00","2025-05-14T00:00:00","2025-05-15T00:00:00","2025-05-16T00:00:00","2025-05-17T00:00:00","2025-05-18T00:00:00","2025-05-19T00:00:00","2025-05-20T00:00:00","2025-05-21T00:00:00","2025-05-22T00:00:00","2025-05-23T00:00:00","2025-05-24T00:00:00","2025-05-25T00:00:00","2025-05-26T00:00:00","2025-05-27T00:00:00","2025-05-28T00:00:00","2025-05-29T00:00:00","2025-05-30T00:00:00","2025-05-31T00:00:00","2025-06-01T00:00:00","2025-06-02T00:00:00","2025-06-03T00:00:00","2025-06-04T00:00:00","2025-06-05T00:00:00","2025-06-06T00:00:00","2025-06-07T00:00:00","2025-06-08T00:00:00","2025-06-09T00:00:00","2025-06-10T00:00:00","2025-06-11T00:00:00","2025-06-12T00:00:00","2025-06-13T00:00:00","2025-06-14T00:00:00","2025-06-15T00:00:00","2025-06-16T00:00:00","2025-06-17T00:00:00","2025-06-18T00:00:00","2025-06-19T00:00:00","2025-06-20T00:00:00","2025-06-21T00:00:00","2025-06-22T00:00:00","2025-06-23T00:00:00","2025-06-24T00:00:00","2025-06-25T00:00:00","2025-06-26T00:00:00","2025-06-27T00:00:00","2025-06-28T00:00:00","2025-06-29T00:00:00","2025-06-30T00:00:00","2025-07-01T00:00:00","2025-07-02T00:00:00","2025-07-03T00:00:00","2025-07-04T00:00:00","2025-07-05T00:00:00","2025-07-06T00:00:00","2025-07-07T00:00:00","2025-07-08T00:00:00","2025-07-09T00:00:00","2025-07-10T00:00:00","2025-07-11T00:00:00","2025-07-12T00:00:00","2025-07-13T00:00:00","2025-07-14T00:00:00","2025-07-15T00:00:00","2025-07-16T00:00:00","2025-07-17T00:00:00","2025-07-18T00:00:00","2025-07-19T00:00:00","2025-07-20T00:00:00","2025-07-21T00:00:00","2025-07-22T00:00:00","2025-07-23T00:00:00","2025-07-24T00:00:00","2025-07-25T00:00:00","2025-07-26T00:00:00","2025-07-27T00:00:00","2025-07-28T00:00:00","2025-07-29T00:00:00","2025-07-30T00:00:00","2025-07-31T00:00:00","2025-08-01T00:00:00","2025-08-02T00:00:00","2025-08-03T00:00:00","2025-08-04T00:00:00","2025-08-05T00:00:00","2025-08-06T00:00:00","2025-08-07T00:00:00","2025-08-08T00:00:00","2025-08-09T00:00:00","2025-08-10T00:00:00","2025-08-11T00:00:00","2025-08-12T00:00:00","2025-08-13T00:00:00","2025-08-14T00:00:00","2025-08-15T00:00:00","2025-08-16T00:00:00","2025-08-17T00:00:00","2025-08-18T00:00:00","2025-08-19T00:00:00","2025-08-20T00:00:00","2025-08-21T00:00:00","2025-08-22T00:00:00","2025-08-23T00:00:00","2025-08-24T00:00:00","2025-08-25T00:00:00","2025-08-26T00:00:00","2025-08-27T00:00:00","2025-08-28T00:00:00","2025-08-29T00:00:00","2025-08-30T00:00:00","2025-08-31T00:00:00","2025-09-01T00:00:00","2025-09-02T00:00:00","2025-09-03T00:00:00","2025-09-04T00:00:00","2025-09-05T00:00:00","2025-09-06T00:00:00","2025-09-07T00:00:00","2025-09-08T00:00:00","2025-09-09T00:00:00","2025-09-10T00:00:00","2025-09-11T00:00:00","2025-09-12T00:00:00","2025-09-13T00:00:00","2025-09-14T00:00:00","2025-09-15T00:00:00","2025-09-16T00:00:00","2025-09-17T00:00:00","2025-09-18T00:00:00","2025-09-19T00:00:00","2025-09-20T00:00:00","2025-09-21T00:00:00","2025-09-22T00:00:00","2025-09-23T00:00:00","2025-09-24T00:00:00","2025-09-25T00:00:00","2025-09-26T00:00:00","2025-09-27T00:00:00","2025-09-28T00:00:00","2025-09-29T00:00:00","2025-09-30T00:00:00","2025-10-01T00:00:00","2025-10-02T00:00:00","2025-10-03T00:00:00","2025-10-04T00:00:00","2025-10-05T00:00:00","2025-10-06T00:00:00","2025-10-07T00:00:00","2025-10-08T00:00:00","2025-10-09T00:00:00","2025-10-10T00:00:00","2025-10-11T00:00:00","2025-10-12T00:00:00","2025-10-13T00:00:00","2025-10-14T00:00:00","2025-10-15T00:00:00"],"y":[null,null,null,null,null,null,-0.26587301587301587,-0.14444444444444443,-0.12063492063492065,-0.20634920634920634,-0.08730158730158731,-0.01587301587301588,0.020408163265306107,0.09897959183673469,-0.043877551020408176,-0.0370748299319728,0.14387755102040817,0.04863945578231292,-0.001360544217687078,-0.021768707482993192,0.08843537414965986,0.1659863945578231,0.2425170068027211,0.1268707482993197,0.17448979591836736,0.15816326530612246,0.15816326530612246,0.2193877551020408,0.1704081632653061,0.1346938775510204,0.19081632653061223,0.1704081632653061,0.1295918367346939,0.1295918367346939,-0.07448979591836734,-0.025510204081632643,0.045918367346938785,0.010204081632653073,0.012755102040816329,0.012755102040816329,-0.03486394557823129,0.13350340136054423,0.11309523809523811,0.0773809523809524,0.0773809523809524,0.09523809523809525,-0.006802721088435366,0.01700680272108845,-0.03299319727891154,-0.11870748299319725,-0.2156462585034013,-0.32278911564625845,-0.35136054421768703,-0.2255102040816326,-0.1608843537414966,-0.21802721088435373,-0.06088435374149659,0.0003401360544217675,0.03605442176870748,0.08843537414965985,0.09319727891156462,0.05238095238095238,0.19523809523809524,0.23095238095238096,0.19013605442176873,0.3687074829931973,0.38061224489795925,0.2806122448979592,0.1989795918367347,0.08469387755102042,0.018367346938775533,0.023469387755102062,-0.05510204081632652,-0.07295918367346939,-0.0015306122448979537,-0.02704081632653061,-0.055612244897959184,-0.16785714285714287,-0.20357142857142857,-0.25,-0.3154761904761905,-0.3472222222222222,-0.2876984126984127,-0.2876984126984127,-0.24484126984126983,-0.11626984126984127,-0.16984126984126985,-0.15079365079365079,-0.07142857142857142,0.08333333333333333,-0.059523809523809534,-0.17380952380952383,-0.2717687074829932,-0.21621315192743765,-0.16383219954648529,-0.2522675736961451,-0.38798185941043084,-0.245124716553288,-0.12267573696145126,-0.08185941043083902,-0.06598639455782315,-0.018367346938775526,0.04625850340136052,0.056972789115646245,0.11411564625850337,0.17534013605442175,0.03248299319727889,0.03248299319727889,-0.038945578231292535,-0.1698979591836735,-0.13418367346938778,-0.12783446712018143,-0.1686507936507937,-0.02579365079365083,-0.08293650793650797,-0.14416099773242633,-0.03701814058956919,-0.054875283446712046,-0.03265306122448982,-0.06836734693877554,-0.1255102040816327,-0.04455782312925173,0.06428571428571424,0.01071428571428566,-0.04285714285714291,-0.10816326530612251,-0.0928571428571429,-0.03571428571428576,-0.130952380952381,-0.25000000000000006,-0.07142857142857147,-0.017857142857142887,-0.07397959183673472,-0.07397959183673472,0.007653061224489769,0.0790816326530612,0.19812925170068024,0.12074829931972786,0.14115646258503398,0.2244897959183673,0.24489795918367344,0.1156462585034013,0.0013605442176870225,-0.06411564625850345,-0.11173469387755107,-0.09642857142857146,-0.20119047619047623,-0.16547619047619053,-0.15867346938775514,-0.008673469387755135,0.10442176870748296,0.07585034013605438,0.06870748299319725,0.16666666666666666,0.10714285714285711,0.16581632653061223,0.05867346938775507,-0.03656462585034016,-0.15085034013605444,-0.20799319727891158,-0.21309523809523814,-0.23690476190476195,-0.33639455782312927,-0.1578231292517007,-0.21496598639455786,-0.11292517006802726,-0.08435374149659869,-0.1200680272108844,0.022789115646258455,0.10442176870748295,0.01768707482993191,0.11054421768707477,0.1037414965986394,0.1894557823129251,0.2751700680272108,0.22755102040816322,0.17993197278911557,0.08809523809523805,0.07619047619047613,0.016666666666666607,-0.10476190476190483,-0.20833333333333343,-0.22738095238095246,-0.15119047619047624,-0.03214285714285721,-0.09166666666666672,-0.004931972789115692,0.07840136054421763,0.14982993197278907,0.06411564625850336,-0.10731292517006809,-0.1549319727891157,-0.11921768707482998,-0.0452380952380953,-0.06904761904761912,-0.15119047619047626,-0.06547619047619055,0.10119047619047612,-0.005952380952381027,0.05119047619047612,0.05476190476190469,0.030952380952380894,0.09523809523809519,0.02585034013605436,0.073469387755102,0.23775510204081632,0.20442176870748296,0.11156462585034009,0.16870748299319724,0.1615646258503401,0.16666666666666666,-4.7580986769649563e-17,-0.17142857142857149,-0.19523809523809527,-0.08809523809523813,-0.180952380952381,-0.25034013605442185,-0.19421768707483,-0.09897959183673477,-0.020408163265306194,0.027210884353741423,-0.06462585034013611,-0.028911564625850403,0.011904761904761838,-0.04421768707482999,-0.04421768707482999,0.05272108843537408,-0.015306122448979649,-0.05204081632653068,-0.08061224489795925,-0.08061224489795925,-0.08061224489795925,-0.009183673469387825,-0.21326530612244904,-0.17244897959183683,-0.029591836734693962,0.034693877551020325,0.10612244897959175,0.04659863945578224,0.006916099773242558,0.1497732426303854,0.22460317460317453,0.0674603174603174,0.05555555555555548,0.00198412698412691,0.011507936507936436,0.015476190476190406,-0.03214285714285721,-0.0702380952380953,-0.055952380952381024,-0.07976190476190483,-0.1452380952380953,-0.1452380952380953,-0.180952380952381,-0.07619047619047627,-0.06190476190476197,-0.0333333333333334,-0.08095238095238101,0.03809523809523802,0.07619047619047611,-0.005442176870748375,-0.06258503401360552,-0.11020408163265315,-0.16326530612244908,-0.044217687074830016,-0.06802721088435383,-0.004535147392290336,0.029478458049886542,0.029478458049886542,-0.014739229024943373,0.0311791383219954,-0.11167800453514745,-0.20691609977324268,-0.2704081632653062,-0.17517006802721094,-0.03231292517006807,-0.06904761904761911,-0.06190476190476197,-0.010884353741496655,-0.010884353741496655,0.03673469387755096,-0.1537414965986395,-0.2823129251700681,-0.20136054421768712,-0.07755102040816332,0.049999999999999926,0.13843537414965978,0.13843537414965978,0.23367346938775505,0.12414965986394548,0.07653061224489789,-0.018707482993197334,-0.12585034013605448,-0.2202380952380953,-0.2202380952380953,-0.17261904761904767,0.0654761904761904,0.0892857142857142,0.16071428571428564,0.12499999999999992,0.1989795918367346,0.21938775510204073,0.2908163265306122,0.2295918367346938,0.17602040816326522,0.06887755102040807,0.13633786848072554,0.11592970521541943,0.0598072562358276,0.03599773242630378,-0.0456349206349207,0.06507936507936501,0.13650793650793644,0.1285714285714285,0.21428571428571422,0.1642857142857142,0.06904761904761898,0.06904761904761898,0.04047619047619041,0.09404761904761898,0.11785714285714279,0.12738095238095232,0.1059523809523809,0.17142857142857135,0.12380952380952374,0.09523809523809519,0.07738095238095233,0.10119047619047614,0.06717687074829926,0.31717687074829926,0.2993197278911564,0.34693877551020397,0.37868480725623577,0.3072562358276643,0.18820861678004527,0.09841269841269835,-0.04444444444444451,0.09841269841269835,0.0031746031746031156,0.06666666666666661,0.13809523809523802,0.22142857142857136,0.2738095238095237,0.2738095238095237,0.17857142857142852,0.363095238095238,0.19642857142857137,0.12499999999999992,0.14642857142857135,0.06904761904761898,0.21190476190476185,0.14387755102040814,0.09540816326530609,0.0954081632653061,0.09540816326530609,0.07908163265306119,0.061224489795918324,-0.10204081632653064,-0.17687074829931976,-0.28911564625850344,-0.25340136054421775,-0.29625850340136056,-0.3013605442176871,-0.22993197278911567,-0.18911564625850347],"yaxis":"y2","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"yaxis":{"title":{"text":"BTC Daily % Change (7-day avg)"},"side":"left"},"yaxis2":{"title":{"text":"Sentiment Score (7-day avg)"},"overlaying":"y","side":"right"},"legend":{"x":0.02,"y":0.98},"title":{"text":"Bitcoin vs Sentiment (7-Day Rolling Averages)"},"xaxis":{"title":{"text":"Date"}},"hovermode":"x unified","width":900,"height":500},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('f4e8e541-af37-4299-9612-c898e9927915');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };                });            </script>        </div>
+</div>
+</div>
+</section>
+<section id="conclusions" class="level1">
+<h1>Conclusions</h1>
+<p>The analysis conducted in this project aimed to examine whether fluctuations in <strong>social media sentiment</strong> have a measurable influence on the <strong>price volatility of major cryptocurrencies</strong>, specifically Bitcoin and Ethereum, over the past year.</p>
+<p>After cleaning, merging, and aligning both datasets, one representing <strong>market performance</strong> (price, volume, and capitalization) and the other capturing <strong>average sentiment scores</strong> from online discussions, we ran <strong>correlation and regression analyses</strong> to quantify the strength of this relationship.</p>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
+<ol type="1">
+<li><p><strong>Weak correlation between sentiment and price changes</strong><br>
+The correlation coefficients for Bitcoin (<code>r ≈ 0.0146</code>) and Ethereum (<code>r ≈ 0.0264</code>) suggest that social sentiment has very little short-term predictive power on daily price changes.<br>
+This implies that although public discussions and hype fluctuate, cryptocurrency markets largely move independently of the measured sentiment scores in this dataset.</p></li>
+<li><p><strong>Negligible predictive accuracy from regression models</strong><br>
+The R² scores for both Bitcoin (<code>0.0002</code>) and Ethereum (<code>0.0007</code>) show that sentiment explains <strong>less than 0.1%</strong> of price variance.<br>
+In practical terms, this means that linear models trained on sentiment data alone are unable to predict meaningful price movement patterns.</p></li>
+<li><p><strong>Temporal observations from rolling averages</strong><br>
+While the scatter plots and regression lines indicate weak linear relationships, the 7-day rolling visualization reveals occasional <strong>alignment of sentiment surges with price spikes</strong>, especially during market peaks.<br>
+This suggests that sentiment may act as a <em>reactive indicator</em>, following rather than driving price changes.</p></li>
+<li><p><strong>Market complexity beyond social mood</strong><br>
+The cryptocurrency market is influenced by a broad mix of factors, macroeconomic conditions, global policy, technological innovation, and investor speculation, that sentiment data alone cannot capture.<br>
+Therefore, while public perception plays a role in shaping long-term narratives, it does not consistently translate into immediate price volatility.</p></li>
+</ol>
+</section>
+<section id="final-thoughts" class="level2">
+<h2 class="anchored" data-anchor-id="final-thoughts">Final Thoughts</h2>
+<p>Overall, the findings support the idea that <strong>social sentiment and market prices do not share a simple cause-and-effect relationship</strong> in the short term.<br>
+Future analyses could improve upon this by integrating:</p>
+<ul>
+<li>Broader social sources (e.g., Reddit, X/Twitter, Discord sentiment streams).<br>
+</li>
+<li>Lagged correlation models to test delayed effects of sentiment.<br>
+</li>
+<li>Multi-factor regression including trading volume, volatility indices, and major news events.</li>
+</ul>
+<p>This study demonstrates that data-driven methods can help challenge assumptions about “hype-driven” markets — showing that while online buzz may coincide with excitement, it rarely predicts financial reality.</p>
+<hr>
+<p><em>Note: I used AI assistance (ChatGPT) to help write the text and analysis commentary portions of this project. However, all code, data processing, and implementation were written by me personally.</em></p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
